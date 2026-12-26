@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./admin/admin-theme.css";
+@import "./admin/admin-ui.css";
+@import "./staff/staff-theme.css";
+@import "./admin/area-serio.css";
+
+:root {
+  --background: var(--fg-bg);
+  --foreground: var(--fg-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================================================
+   LÍNEA ESTÉTICA FRAMEGYM (BASE: /rutinas)
+   Tokens compartidos para el apartado de socio. La tarjeta con degradado
+   azul -> negro, borde sutil azul y acento dorado es la firma visual.
+   Usar en los CSS Modules con var(--fg-...) o con las clases .fg-* de abajo.
+   ========================================================================= */
+:root {
+  /* Paleta oficial */
+  --fg-bg: #050a18;
+  --fg-surface: #0b1020;
+  --fg-surface-2: #13192b;
+  --fg-gold: #fbbf24;
+  --fg-gold-hover: #f59e0b;
+  --fg-text: #ffffff;
+  --fg-text-muted: #94a3b8;
+
+  /* Tarjeta degradado (igual a las tarjetas de "Mis Rutinas") */
+  --fg-card-gradient: linear-gradient(135deg, #162447 0%, #0b1122 55%, #05070e 100%);
+  --fg-card-border: rgba(59, 130, 246, 0.22);
+  --fg-card-border-hover: rgba(251, 191, 36, 0.65);
+  --fg-card-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --fg-card-shadow-hover: 0 10px 22px rgba(0, 0, 0, 0.5);
+  --fg-card-active-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+
+  /* Insignia dorada del icono (mancuerna) */
+  --fg-badge-bg: rgba(251, 191, 36, 0.14);
+  --fg-badge-border: rgba(251, 191, 36, 0.4);
+
+  /* Skeleton */
+  --fg-skeleton-bg: linear-gradient(135deg, rgba(22, 36, 71, 0.75) 0%, rgba(11, 17, 34, 0.85) 100%);
+  --fg-skeleton-border: rgba(59, 130, 246, 0.1);
+  --fg-skeleton-shine: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.08) 45%, rgba(251, 191, 36, 0.06) 55%, transparent 100%);
+}
+
+:root[data-theme='light'] {
+  --fg-skeleton-bg: linear-gradient(135deg, rgba(219, 229, 250, 0.9) 0%, rgba(236, 241, 250, 0.95) 100%);
+  --fg-skeleton-border: rgba(37, 99, 235, 0.1);
+  --fg-skeleton-shine: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 45%, rgba(251, 191, 36, 0.12) 55%, transparent 100%);
+}
+
+/* Transición suave al cambiar de tema (solo durante el cambio) */
+html.fg-theme-switching,
+html.fg-theme-switching *,
+html.fg-theme-switching *::before,
+html.fg-theme-switching *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, fill 0.35s ease, stroke 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+/* Revelado circular con View Transitions (navegadores compatibles) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: fg-theme-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fg-theme-reveal {
+  from { clip-path: circle(0 at var(--fg-vt-x, 100%) var(--fg-vt-y, 0%)); }
+  to { clip-path: circle(var(--fg-vt-r, 150vmax) at var(--fg-vt-x, 100%) var(--fg-vt-y, 0%)); }
+}
+
+/* Clases utilitarias globales (opcionales, para componentes nuevos) */
+.fg-gradient-card {
+  background: var(--fg-card-gradient);
+  border: 1px solid var(--fg-card-border);
+  border-radius: 14px;
+  box-shadow: var(--fg-card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fg-gradient-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--fg-card-border-hover);
+  box-shadow: var(--fg-card-shadow-hover);
+}
+
+.fg-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--fg-badge-bg);
+  border: 1px solid var(--fg-badge-border);
+  color: var(--fg-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fg-btn-gold {
+  background-color: var(--fg-gold);
+  color: var(--fg-bg);
+  border: none;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fg-btn-gold:hover {
+  background-color: var(--fg-gold-hover);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   SKELETON LOADING (estética socio)
+   Bloque base con brillo en movimiento sobre el degradado navy.
+   Usar .fg-skeleton o el componente <Bone /> dentro de los contenedores reales.
+   ========================================================================= */
+.fg-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--fg-skeleton-bg);
+  border: 1px solid var(--fg-skeleton-border);
+  border-radius: 12px;
+}
+
+.fg-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: var(--fg-skeleton-shine);
+  animation: fg-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes fg-skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-skeleton::after { animation: none; }
+}
+
+.fg-skeleton-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fg-gold);
+  flex-shrink: 0;
+  animation: fg-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes fg-skeleton-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-skeleton-dot { animation: none; }
+}
+
+/* =========================================================================
+   ANIMACIÓN DE ENTRADA DE LAS VISTAS DE SOCIO
+   .fg-page-enter en el contenedor principal: sus hijos directos suben y
+   aparecen en cascada. .fg-enter-item para animar un bloque suelto
+   (con --fg-enter-delay opcional).
+   Se usa fill-mode "backwards" para no dejar transform fijo al terminar:
+   así no se rompen los hover con transform ni los modales position: fixed.
+   Si un módulo ya define su propia animación en un hijo, esa gana (el CSS
+   Module se carga después que globals.css).
+   ========================================================================= */
+@keyframes fg-enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fg-page-enter > *,
+.fg-enter-item {
+  animation: fg-enter-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.fg-enter-item {
+  animation-delay: var(--fg-enter-delay, 0ms);
+}
+
+.fg-page-enter > :nth-child(2) { animation-delay: 70ms; }
+.fg-page-enter > :nth-child(3) { animation-delay: 140ms; }
+.fg-page-enter > :nth-child(4) { animation-delay: 210ms; }
+.fg-page-enter > :nth-child(5) { animation-delay: 280ms; }
+.fg-page-enter > :nth-child(6) { animation-delay: 350ms; }
+.fg-page-enter > :nth-child(n + 7) { animation-delay: 420ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-page-enter > *,
+  .fg-enter-item {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   CHATS ATLAS / ATENEA: caja de texto, chips y botones según el tema del chat
+   Los colores salen de las variables --ac-* (components/agents/agentChatThemes.css),
+   así que cada uno de los 3 temas por agente se ve bien en oscuro y en claro.
+   La barra superior se mantiene oscura en tema claro (igual al navbar).
+   ========================================================================= */
+.fg-agent-chat .fg-chat-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fg-agent-chat .fg-chat-input::placeholder {
+  color: var(--ac-input-placeholder);
+}
+
+.fg-agent-chat .fg-chat-input:focus {
+  border-color: var(--ac-input-focus) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac-input-focus) 16%, transparent);
+}
+
+:root[data-theme='light'] .fg-agent-chat .fg-chat-input {
+  border-width: 1.5px !important;
+  box-shadow: 0 2px 8px var(--ac-bot-shadow);
+}
+
+:root[data-theme='light'] .fg-agent-chat .fg-chat-input:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac-input-focus) 16%, transparent);
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-query-chip {
+  border: 1px solid var(--ac-border);
+  box-shadow: 0 2px 6px var(--ac-bot-shadow);
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-query-chip svg {
+  color: var(--ac-accent);
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-query-chip:hover:not(:disabled) svg {
+  color: var(--ac-on-strong);
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-mic-btn:not(.listening) {
+  background: color-mix(in srgb, var(--ac-tone) 10%, #ffffff) !important;
+  color: var(--ac-accent-text) !important;
+  border: 1.5px solid var(--ac-border) !important;
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-mic-btn:not(.listening):hover:not(:disabled) {
+  background: var(--ac-accent-strong) !important;
+  color: var(--ac-on-strong) !important;
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-send-btn {
+  background: color-mix(in srgb, var(--ac-tone) 8%, #eef1f7);
+  color: #64748b;
+  border: 1.5px solid var(--ac-border);
+}
+
+:root[data-theme='light'] .fg-agent-chat .atlas-send-btn.ready {
+  background: var(--ac-user-bg);
+  color: var(--ac-user-text);
+  border-color: var(--ac-accent-strong);
+  box-shadow: 0 6px 16px var(--ac-user-shadow);
+}
+
+/* Onboarding: con una sección bloqueada, los botones flotantes (chat de
+   Atlas/Atenea, carrito) no asoman sobre la pantalla de bloqueo. */
+body[data-fg-locked='1'] [data-tour='agente-chat'],
+body[data-fg-locked='1'] [data-tour='tienda-carrito'] {
+  display: none !important;
+}

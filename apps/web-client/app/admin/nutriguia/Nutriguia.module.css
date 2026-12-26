@@ -1,0 +1,380 @@
+/* apps/web-client/app/admin/nutriguia/Nutriguia.module.css */
+
+.adminLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--fgt-bg-070a14);
+  color: var(--fg-text-3);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mainViewport {
+  margin-left: 260px; /* Margen exacto para dar espacio al Navbar lateral fijo */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topHeader {
+  height: 80px;
+  border-bottom: 1px solid var(--fgt-border-255-255-255-008);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background-color: var(--fgt-bg-090e1c);
+  flex-shrink: 0;
+}
+
+.greetingBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.greetingSub {
+  font-size: 0.75rem;
+  color: var(--fg-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.greetingTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg-text);
+  margin: 0;
+}
+
+.dashboardContent {
+  padding: 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- LAYOUT PRINCIPAL --- */
+.gridContainer {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* --- TARJETA FORMULARIO --- */
+.formCard {
+  background: var(--fgt-bg-0d1427);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px var(--fgt-shadow-0-0-0-04);
+  position: sticky; 
+  top: 32px;
+  overflow: hidden;
+}
+
+.cardHeader {
+  padding: 16px 20px;
+  background: var(--fgt-bg-090e1c);
+  border-bottom: 1px solid var(--fgt-border-255-255-255-008);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardHeader h2 { 
+  margin: 0; 
+  font-size: 1rem; 
+  font-weight: 600; 
+  color: var(--fg-text); 
+  text-transform: uppercase; 
+}
+
+.cancelLink { 
+  font-size: 0.75rem; 
+  color: var(--fgt-text-f87171); 
+  text-decoration: underline; 
+  cursor: pointer; 
+  font-weight: 600; 
+  text-transform: uppercase; 
+}
+
+.formBody {
+  padding: 20px;
+  background-color: var(--fgt-bg-0d1427);
+}
+
+.denseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 12px; 
+}
+
+.span2 { grid-column: span 2; } 
+
+.formGroup { display: flex; flex-direction: column; gap: 6px; }
+
+.label { 
+  font-size: 0.72rem; 
+  font-weight: 600; 
+  color: var(--fg-text-muted); 
+  text-transform: uppercase; 
+  letter-spacing: 0.5px;
+}
+
+.input, .select, .textarea {
+  width: 100%; 
+  padding: 10px; 
+  border: 1px solid var(--fgt-border-255-255-255-01); 
+  border-radius: 8px;
+  font-family: inherit; 
+  font-size: 0.88rem; 
+  background-color: var(--fgt-bg-070a14); 
+  color: var(--fg-text); 
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.input:focus, .select:focus, .textarea:focus { 
+  outline: none; 
+  border-color: var(--fgt-border-f5b921); 
+  box-shadow: 0 0 0 3px var(--fgt-shadow-245-185-33-015);
+}
+
+.textarea { min-height: 80px; resize: vertical; line-height: 1.4; }
+
+/* Macros fila */
+.macrosRow {
+  display: flex;
+  justify-content: space-between;
+  background: var(--fgt-bg-070a14);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  gap: 6px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.macroCol { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.macroLabel { font-size: 0.65rem; font-weight: 700; color: var(--fg-gold-text); letter-spacing: 0.5px; }
+
+.macroInput { 
+  width: 100%; 
+  padding: 6px; 
+  border: 1px solid var(--fgt-border-255-255-255-01); 
+  border-radius: 6px; 
+  text-align: center; 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  color: var(--fg-text);
+  background: var(--fgt-bg-0d1427);
+}
+
+.macroInput:focus {
+  outline: none;
+  border-color: var(--fgt-border-f5b921);
+}
+
+/* Botón Formulario */
+.submitBtn {
+  background: var(--fgt-bg-f5b921); 
+  color: #07090c; 
+  padding: 11px; 
+  border-radius: 8px; 
+  border: none;
+  font-weight: 700; 
+  text-transform: uppercase; 
+  cursor: pointer; 
+  transition: all 0.2s;
+  font-size: 0.88rem; 
+  width: 100%; 
+  margin-top: 8px;
+}
+.submitBtn:hover { background: var(--fgt-bg-e0a81e); }
+.submitBtn.editing { background: var(--fgt-bg-f5b921); color: #07090c; }
+
+/* --- LISTA DE DIETAS --- */
+.listContainer { display: flex; flex-direction: column; gap: 16px; }
+
+.listTitle { 
+  font-size: 1.15rem; 
+  font-weight: 600; 
+  color: var(--fg-text); 
+  border-bottom: 1px solid var(--fgt-border-255-255-255-006); 
+  padding-bottom: 12px; 
+  margin-bottom: 4px; 
+  text-transform: uppercase; 
+}
+
+.dietCard {
+  background: var(--fgt-bg-0d1427); 
+  border-radius: 14px; 
+  padding: 20px;
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  box-shadow: 0 4px 20px var(--fgt-shadow-0-0-0-04);
+  transition: all 0.2s ease; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  gap: 20px;
+}
+.dietCard:hover { 
+  border-color: var(--fgt-border-245-185-33-04);
+  transform: translateY(-2px); 
+}
+
+.cardMain { flex: 1; }
+
+.cardHeaderItem { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.dietTitle { font-size: 1.1rem; font-weight: 600; color: var(--fg-text); margin: 0; text-transform: uppercase; }
+
+.badge { 
+  padding: 3px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; 
+}
+.muscle { background: var(--fgt-bg-245-185-33-015); color: var(--fg-gold-text); border: 1px solid var(--fgt-border-245-185-33-03); }
+.weight { background: var(--fgt-bg-16-185-129-015); color: var(--fgt-text-34d399); border: 1px solid var(--fgt-border-16-185-129-03); }
+.maint { background: var(--fgt-bg-59-130-246-015); color: var(--fgt-text-60a5fa); border: 1px solid var(--fgt-border-59-130-246-03); }
+
+.metaInfo { font-size: 0.75rem; color: var(--fg-text-muted); font-weight: 600; margin-bottom: 10px; text-transform: uppercase; }
+
+.btnToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 8px;
+  background-color: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 8px;
+  color: var(--fg-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnToggle:hover {
+  background-color: var(--fgt-bg-255-255-255-004);
+  color: var(--fg-text);
+  border-color: var(--fgt-border-245-185-33-03);
+}
+
+.ingredientsPreview {
+  font-size: 0.85rem;
+  color: var(--fg-text-2);
+  background: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-left: 3px solid var(--fgt-border-f5b921);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.chipsRow { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.chip { 
+  background: var(--fgt-bg-070a14); padding: 3px 8px; border-radius: 6px; 
+  font-size: 0.7rem; font-weight: 600; color: var(--fg-text-soft); 
+  border: 1px solid var(--fgt-border-255-255-255-008);
+}
+
+.actions { display: flex; flex-direction: column; gap: 6px; min-width: 80px; }
+.btnAction { 
+  padding: 7px; border-radius: 6px; font-weight: 600; cursor: pointer; 
+  border: 1px solid transparent; font-size: 0.72rem; text-align: center; text-transform: uppercase;
+  transition: all 0.2s;
+}
+.btnEdit { background: var(--fgt-bg-245-185-33-015); color: var(--fg-gold-text); border-color: var(--fgt-border-245-185-33-03); }
+.btnEdit:hover { background: var(--fgt-bg-245-185-33-025); }
+
+.btnDelete { background: var(--fgt-bg-239-68-68-015); color: var(--fgt-text-f87171); border-color: var(--fgt-border-239-68-68-03); }
+.btnDelete:hover { background: var(--fgt-bg-239-68-68-025); }
+
+/* Modal Confirmación */
+.confirmOverlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: var(--fgt-bg-0-0-0-075); display: flex; justify-content: center; align-items: center; z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+.confirmCard {
+  background-color: var(--fgt-bg-0d1427); padding: 24px; border-radius: 14px;
+  max-width: 380px; width: 90%; text-align: center; border: 1px solid var(--fgt-border-255-255-255-01);
+  box-shadow: 0 20px 40px var(--fgt-shadow-0-0-0-06);
+}
+.confirmCancelBtn {
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--fgt-border-255-255-255-015);
+  background-color: transparent; cursor: pointer; font-weight: 600; color: var(--fg-text-muted); font-size: 0.85rem;
+}
+.confirmDangerBtn {
+  padding: 8px 16px; border-radius: 8px; border: none;
+  background-color: var(--fgt-bg-ef4444); color: white; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .gridContainer { grid-template-columns: 1fr; }
+  .formCard { position: static; }
+  .dietCard { flex-direction: column; }
+  .actions { flex-direction: row; width: 100%; }
+  .btnAction { flex: 1; }
+  .mainViewport { margin-left: 0; }
+}
+/* =========================================================================
+   LÍNEA ESTÉTICA ADMIN (tema oscuro / claro) — ver app/admin/admin-ui.css
+   ========================================================================= */
+.adminLayout {
+  background: var(--adm-page-bg);
+  background-attachment: fixed;
+}
+.mainViewport {
+  background: transparent;
+}
+.topHeader {
+  background: var(--adm-header-bg);
+  border-bottom-color: var(--adm-header-border);
+  backdrop-filter: blur(14px);
+}
+.greetingSub {
+  color: var(--adm-gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.greetingTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.formCard {
+  background: var(--adm-card-bg);
+  border-color: var(--adm-card-border);
+  box-shadow: var(--adm-card-shadow);
+}
+.dietCard {
+  background: var(--adm-card-bg);
+  border-color: var(--adm-card-border);
+  box-shadow: var(--adm-card-shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.dietCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--adm-card-border-hover);
+  box-shadow: var(--adm-card-shadow-hover);
+}
+.confirmCard {
+  background: var(--adm-modal-bg);
+  border-color: var(--adm-card-border);
+  animation: adm-modal-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.confirmOverlay {
+  background: var(--adm-backdrop);
+  backdrop-filter: blur(6px);
+  animation: adm-fade-in 0.22s ease;
+}

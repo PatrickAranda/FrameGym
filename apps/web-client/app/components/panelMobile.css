@@ -1,0 +1,147 @@
+/* =========================================================================
+   PANEL ADMIN Y STAFF EN CELULARES Y TABLETS
+   La barra lateral pasa a ser un menú que se abre con el botón de la barra
+   superior (PanelMobileBar). El contenido de cada página va justo después de
+   la barra lateral, por eso se alcanza con ".adm-sidebar ~ *".
+   ========================================================================= */
+
+.adm-mobile-bar,
+.adm-mobile-backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .adm-mobile-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1300;
+    height: 56px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #10131d 0%, #0b0c13 100%);
+    border-bottom: 1px solid rgba(139, 149, 166, 0.16);
+    box-shadow: 0 6px 18px rgba(7, 8, 12, 0.25);
+  }
+
+  .adm-mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    cursor: pointer;
+  }
+
+  .adm-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: #fff;
+  }
+
+  .adm-mobile-brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+
+  .adm-mobile-brand > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .adm-mobile-brand strong {
+    font-size: 0.92rem;
+    letter-spacing: 0.4px;
+  }
+
+  .adm-mobile-brand small {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fbbf24;
+  }
+
+  /* El fondo oscuro y el menú empiezan bajo la barra, que queda siempre
+     visible con su botón para cerrar */
+  .adm-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 56px 0 0 0;
+    z-index: 1150;
+    background: rgba(3, 5, 10, 0.6);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .adm-mobile-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Barra lateral como menú deslizable */
+  aside.adm-sidebar {
+    top: 56px;
+    z-index: 1200;
+    width: min(280px, 84vw);
+    height: calc(100dvh - 56px);
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: none;
+  }
+
+  aside.adm-sidebar.adm-sidebar-open {
+    transform: none;
+  }
+
+  /* El logo ya está en la barra superior: no se repite dentro del menú */
+  aside.adm-sidebar > :first-child {
+    display: none;
+  }
+
+  /* El contenido usa todo el ancho y deja espacio a la barra superior */
+  .adm-sidebar ~ * {
+    margin-left: 0 !important;
+    padding-top: 56px;
+    min-width: 0;
+    max-width: 100vw;
+  }
+
+  /* Cabecera de cada página: deja de ser fija y se acomoda en varias líneas */
+  .adm-sidebar ~ * > header:first-child {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Menos relleno lateral para que el contenido aproveche la pantalla */
+  .adm-sidebar ~ * > main {
+    padding: 16px 14px 32px !important;
+  }
+
+  /* Lo que va en la cabecera (buscadores, filtros) usa todo el ancho */
+  .adm-sidebar ~ * > header:first-child > * {
+    max-width: 100%;
+  }
+}

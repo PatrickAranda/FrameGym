@@ -1,0 +1,423 @@
+/* Panel de Atlas y Atenea para login, registro y form-per (tema claro y oscuro) */
+
+.panel {
+  /* Tokens locales: oscuro por defecto */
+  --ap-bg: radial-gradient(120% 90% at 0% 0%, #13224d 0%, #0a1230 38%, #060913 78%);
+  --ap-border: rgba(255, 255, 255, 0.05);
+  --ap-grid: rgba(148, 163, 184, 0.09);
+  --ap-glow-gold: rgba(251, 191, 36, 0.2);
+  --ap-glow-pink: rgba(217, 85, 143, 0.18);
+  --ap-badge-bg: rgba(8, 12, 24, 0.75);
+  --ap-badge-border: rgba(255, 255, 255, 0.08);
+  --ap-heading: #ffffff;
+  --ap-text: #94a3b8;
+  --ap-kicker: #cbd5e1;
+  --ap-accent: #f5c518;
+  --ap-atenea: #ff8fd0;
+  --ap-bubble-bg: rgba(255, 255, 255, 0.96);
+  --ap-bubble-text: #0b1120;
+  --ap-bubble-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --ap-halo-atlas: rgba(251, 191, 36, 0.22);
+  --ap-halo-atenea: rgba(255, 143, 208, 0.22);
+  --ap-orbit: rgba(96, 165, 250, 0.16);
+  --ap-divider: rgba(255, 255, 255, 0.08);
+  --ap-dim: #64748b;
+
+  flex: 1.05;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6rem;
+  min-height: 100vh;
+  padding: 2.6rem 3.4rem;
+  background: var(--ap-bg);
+  border-right: 1px solid var(--ap-border);
+  overflow: hidden;
+  isolation: isolate;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:global(:root[data-theme='light']) .panel {
+  --ap-bg: radial-gradient(120% 90% at 0% 0%, #fff4cf 0%, #eef3fd 42%, #dfe8fc 100%);
+  --ap-border: rgba(15, 23, 42, 0.08);
+  --ap-grid: rgba(37, 99, 235, 0.09);
+  --ap-glow-gold: rgba(251, 191, 36, 0.35);
+  --ap-glow-pink: rgba(217, 85, 143, 0.16);
+  --ap-badge-bg: rgba(255, 255, 255, 0.85);
+  --ap-badge-border: rgba(15, 23, 42, 0.08);
+  --ap-heading: #0f172a;
+  --ap-text: #475569;
+  --ap-kicker: #1d357c;
+  --ap-accent: #a16207;
+  --ap-atenea: #b8336f;
+  --ap-bubble-bg: #ffffff;
+  --ap-bubble-text: #0f172a;
+  --ap-bubble-shadow: 0 14px 32px rgba(29, 53, 124, 0.14);
+  --ap-halo-atlas: rgba(251, 191, 36, 0.35);
+  --ap-halo-atenea: rgba(255, 143, 208, 0.32);
+  --ap-orbit: rgba(29, 53, 124, 0.14);
+  --ap-divider: rgba(15, 23, 42, 0.1);
+  --ap-dim: #64748b;
+}
+
+/* ---------- Fondo animado ---------- */
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--ap-grid) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  animation: gridPan 30s linear infinite;
+}
+
+@keyframes gridPan {
+  from { background-position: 0 0; }
+  to { background-position: 220px 110px; }
+}
+
+.bgGlowGold,
+.bgGlowPink {
+  position: absolute;
+  z-index: -1;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.bgGlowGold {
+  top: 18%;
+  left: -15%;
+  background: radial-gradient(circle, var(--ap-glow-gold), transparent 65%);
+  animation: drift 11s ease-in-out infinite alternate;
+}
+
+.bgGlowPink {
+  bottom: 8%;
+  right: -18%;
+  background: radial-gradient(circle, var(--ap-glow-pink), transparent 65%);
+  animation: drift 13s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(18%, -12%) scale(1.12); }
+}
+
+/* ---------- Cabecera ---------- */
+.top {
+  position: relative;
+}
+
+.logoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: var(--ap-badge-bg);
+  border: 1px solid var(--ap-badge-border);
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  margin-bottom: 2.4rem;
+}
+
+.logoImg {
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.logoText {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--ap-heading);
+}
+
+.logoAccent {
+  color: var(--ap-accent);
+}
+
+.heroText {
+  max-width: 480px;
+}
+
+.kickerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.9rem;
+}
+
+.kickerLine {
+  width: 24px;
+  height: 2px;
+  background: #f5c518;
+}
+
+.kickerLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--ap-kicker);
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--ap-heading);
+}
+
+.headline em {
+  font-style: normal;
+  color: var(--ap-accent);
+}
+
+.description {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ap-text);
+}
+
+/* ---------- Escenario de los agentes ---------- */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 115%;
+  aspect-ratio: 1.8;
+  border: 1px dashed var(--ap-orbit);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: orbitSpin 40s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes orbitSpin {
+  to { transform: translate(-50%, -50%) rotate(352deg); }
+}
+
+.agentRow {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.agentRowReverse {
+  flex-direction: row-reverse;
+}
+
+.robotWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 128px;
+}
+
+.robotHalo {
+  position: absolute;
+  top: 6px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ap-halo-atlas), transparent 68%);
+  animation: pulse 3.2s ease-in-out infinite;
+  z-index: -1;
+}
+
+.agentRow[data-agent='atenea'] .robotHalo {
+  background: radial-gradient(circle, var(--ap-halo-atenea), transparent 68%);
+  animation-delay: 1.2s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+.agentName {
+  margin-top: 0.5rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: var(--ap-accent);
+}
+
+.agentRow[data-agent='atenea'] .agentName {
+  color: var(--ap-atenea);
+}
+
+.agentRole {
+  font-size: 0.64rem;
+  color: var(--ap-text);
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  text-align: center;
+}
+
+.bubble {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  min-height: 4.6em;
+  padding: 0.95rem 1.15rem;
+  border-radius: 18px;
+  background: var(--ap-bubble-bg);
+  color: var(--ap-bubble-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  box-shadow: var(--ap-bubble-shadow);
+  transform-origin: left center;
+}
+
+.agentRow[data-agent='atenea'] .bubble {
+  border-color: rgba(255, 143, 208, 0.7);
+  transform-origin: right center;
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  width: 18px;
+  height: 18px;
+  background: inherit;
+  border-left: inherit;
+  border-bottom: inherit;
+  border-radius: 0 0 0 4px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.agentRowReverse .bubble::before {
+  left: auto;
+  right: -10px;
+  transform: translateY(-50%) rotate(225deg);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--ap-bubble-text);
+  animation: blink 0.8s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Pie ---------- */
+.bottom {
+  position: relative;
+}
+
+.bottomDivider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 0.9rem;
+  background: var(--ap-divider);
+}
+
+.caption {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--ap-dim);
+}
+
+/* ---------- Variante compacta (form-per) ---------- */
+.compact {
+  padding: 2rem 2.6rem;
+  gap: 1.2rem;
+}
+
+.compact .logoBadge {
+  margin-bottom: 1.6rem;
+}
+
+.compact .headline {
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+.compact .robotWrap {
+  width: 104px;
+}
+
+.compact .robotHalo {
+  width: 84px;
+  height: 84px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .panel {
+    min-height: auto;
+    padding: 1.8rem 1.4rem 1.6rem;
+    border-right: none;
+    border-bottom: 1px solid var(--ap-border);
+  }
+
+  .logoBadge {
+    margin-bottom: 1.2rem;
+  }
+
+  .headline {
+    font-size: 1.9rem;
+  }
+
+  .description,
+  .bottom {
+    display: none;
+  }
+
+  .robotWrap {
+    zoom: 0.78;
+  }
+
+  .bubble {
+    font-size: 0.84rem;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .agentRole {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgGrid,
+  .bgGlowGold,
+  .bgGlowPink,
+  .orbit,
+  .robotHalo,
+  .caret {
+    animation: none;
+  }
+}

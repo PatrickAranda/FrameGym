@@ -1,0 +1,592 @@
+/* =========================================================================
+   PIEZAS COMPARTIDAS DEL CHAT DE ATLAS Y ATENEA
+   Selector de temas, separadores de día, hora de cada mensaje, indicador de
+   "pensando", onda de grabación y aviso de voz. Todo usa las variables --ac-*
+   del tema activo (agentChatThemes.css).
+   ========================================================================= */
+
+/* ---------- Selector de tema (dentro del menú de configuración) ---------- */
+.ac-theme-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 6px 4px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ac-theme-title {
+  font-size: 0.64rem;
+  font-weight: 900;
+  color: var(--fg-text-muted);
+  padding: 0 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.ac-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ac-theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg-text-2);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    background 0.18s ease;
+}
+
+.ac-theme-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--ac-accent);
+}
+
+.ac-theme-card:focus-visible {
+  outline: 2px solid var(--ac-accent);
+  outline-offset: 2px;
+}
+
+.ac-theme-card[aria-checked='true'] {
+  border-color: var(--ac-accent);
+  background: color-mix(in srgb, var(--ac-accent) 14%, transparent);
+  box-shadow: 0 0 0 1px var(--ac-accent) inset;
+}
+
+/* Mini vista previa: fondo, burbuja del agente y burbuja propia */
+.ac-theme-preview {
+  position: relative;
+  height: 38px;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.ac-theme-preview span {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.ac-theme-preview span:first-child {
+  width: 62%;
+  opacity: 0.9;
+}
+
+.ac-theme-preview span:last-child {
+  width: 48%;
+  align-self: flex-end;
+}
+
+.ac-theme-name {
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ac-theme-check {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ac-accent);
+  color: var(--ac-on-accent);
+}
+
+/* ---------- Separador de día y hora de cada mensaje ---------- */
+.ac-day-sep {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 2px 0;
+  color: var(--ac-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.ac-day-sep::before,
+.ac-day-sep::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ac-accent) 30%, transparent),
+    transparent
+  );
+}
+
+.ac-day-sep span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ac-accent) 25%, transparent);
+  background: color-mix(in srgb, var(--ac-accent) 8%, transparent);
+  white-space: nowrap;
+}
+
+.ac-msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 94%;
+  animation: ac-msg-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ac-msg-row.from-bot {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.ac-msg-row.from-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.ac-msg-row > .ac-bubble {
+  max-width: 100%;
+}
+
+@keyframes ac-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ac-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ac-muted);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+.ac-msg-meta strong {
+  color: var(--ac-accent-text);
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.ac-msg-meta .ac-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ---------- Indicador "pensando" ---------- */
+.ac-thinking {
+  align-self: flex-start;
+  /* Sin esto el scroll del chat lo aplasta cuando hay mensajes arriba */
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px 11px 12px;
+  border-radius: var(--ac-radius-bot);
+  background: var(--ac-bot-bg);
+  border: 1px solid color-mix(in srgb, var(--ac-accent) 35%, transparent);
+  box-shadow:
+    0 6px 18px var(--ac-bot-shadow),
+    0 0 22px color-mix(in srgb, var(--ac-accent) 12%, transparent);
+  overflow: hidden;
+  animation: ac-msg-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Barrido de luz sobre la burbuja */
+.ac-thinking::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--ac-accent) 12%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: ac-sweep 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ac-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Núcleo con tres órbitas */
+.ac-orb {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.ac-orb-core {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff 0%,
+    var(--ac-accent) 45%,
+    var(--ac-accent-strong) 100%
+  );
+  box-shadow: 0 0 12px var(--ac-accent);
+  animation: ac-core 1.6s ease-in-out infinite;
+}
+
+.ac-orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: var(--ac-accent);
+  border-right-color: color-mix(in srgb, var(--ac-accent) 40%, transparent);
+  animation: ac-spin 1.1s linear infinite;
+}
+
+.ac-orb-ring:nth-child(2) {
+  inset: 3px;
+  border-top-color: var(--ac-tone);
+  border-right-color: transparent;
+  border-left-color: color-mix(in srgb, var(--ac-tone) 45%, transparent);
+  animation-duration: 1.7s;
+  animation-direction: reverse;
+}
+
+@keyframes ac-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ac-core {
+  0%,
+  100% {
+    transform: scale(0.82);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.ac-thinking-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ac-thinking-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: linear-gradient(
+    90deg,
+    var(--ac-accent-text) 0%,
+    var(--ac-bot-text) 50%,
+    var(--ac-accent-text) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ac-shimmer 2.4s linear infinite;
+}
+
+@keyframes ac-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.ac-thinking-step {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: ac-step-in 0.35s ease both;
+}
+
+.ac-thinking-step em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+@keyframes ac-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Onda de grabación ---------- */
+.ac-wave-box {
+  flex: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ac-input-bg);
+  border: 1px solid var(--ac-wave-border);
+  box-shadow:
+    inset 0 0 14px color-mix(in srgb, var(--ac-accent-strong) 14%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--ac-accent-strong) 8%, transparent);
+  overflow: hidden;
+}
+
+.ac-rec-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+}
+
+.ac-rec-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(239, 68, 68, 0.6);
+  animation: ac-rec-ping 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes ac-rec-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.ac-wave-time {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ac-input-text);
+  font-variant-numeric: tabular-nums;
+  min-width: 32px;
+}
+
+.ac-wave-bars {
+  flex: 1;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+.ac-wave-bars span {
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ac-wave);
+  transform-origin: center;
+  transform: scaleY(var(--lvl, 0.15));
+  transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ac-accent) 40%, transparent);
+}
+
+/* Procesando: la onda se convierte en una ola continua */
+.ac-wave-bars.processing span {
+  transition: none;
+  animation: ac-wave-flow 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.06s);
+}
+
+@keyframes ac-wave-flow {
+  0%,
+  100% {
+    transform: scaleY(0.18);
+  }
+  50% {
+    transform: scaleY(0.75);
+  }
+}
+
+.ac-wave-hint {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ac-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Aviso "hablando" ---------- */
+.ac-speaking {
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 999px;
+  background: var(--ac-popover-bg);
+  border: 1px solid color-mix(in srgb, var(--ac-accent) 45%, transparent);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.35),
+    0 0 18px color-mix(in srgb, var(--ac-accent) 22%, transparent);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 800;
+  animation: ac-msg-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ac-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.ac-eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ac-wave);
+  transform-origin: center;
+  animation: ac-eq 0.9s ease-in-out infinite;
+}
+
+.ac-eq span:nth-child(1) {
+  animation-duration: 0.82s;
+}
+.ac-eq span:nth-child(2) {
+  animation-duration: 1.08s;
+  animation-delay: -0.3s;
+}
+.ac-eq span:nth-child(3) {
+  animation-duration: 0.74s;
+  animation-delay: -0.5s;
+}
+.ac-eq span:nth-child(4) {
+  animation-duration: 1.18s;
+  animation-delay: -0.2s;
+}
+.ac-eq span:nth-child(5) {
+  animation-duration: 0.94s;
+  animation-delay: -0.65s;
+}
+
+@keyframes ac-eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  30% {
+    transform: scaleY(1);
+  }
+  60% {
+    transform: scaleY(0.5);
+  }
+  80% {
+    transform: scaleY(0.85);
+  }
+}
+
+.ac-speaking button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: var(--ac-accent-strong);
+  color: var(--ac-on-strong);
+  font: inherit;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.ac-speaking button:hover {
+  filter: brightness(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-msg-row,
+  .ac-thinking,
+  .ac-thinking::after,
+  .ac-orb-core,
+  .ac-orb-ring,
+  .ac-thinking-label,
+  .ac-eq span,
+  .ac-wave-bars.processing span,
+  .ac-rec-dot::after {
+    animation: none;
+  }
+}
+
+/* Los mensajes nunca se encogen: si el chat se llena, se hace scroll */
+.fg-agent-chat .atlas-messages-scroll > *,
+.fg-agent-chat .atlas-membresia-scroll > * {
+  flex-shrink: 0;
+}

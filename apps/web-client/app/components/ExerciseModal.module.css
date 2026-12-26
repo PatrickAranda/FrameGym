@@ -1,0 +1,176 @@
+/* app/components/ExerciseModal.module.css */
+
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: var(--fgt-bg-0-0-0-085); /* Fondo más oscuro */
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modalContent {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--fgt-bg-1a2035); /* Panel derecho oscuro */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px var(--fgt-shadow-0-0-0-07);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- LADO IZQUIERDO (MEDIA) --- */
+.mediaSection {
+  flex: 1.2;
+  background-color: #000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.mediaElement {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badgeOverlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #fbbf24;
+  color: #050a18;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  z-index: 10;
+  box-shadow: 0 4px 10px var(--fgt-shadow-0-0-0-03);
+}
+
+/* --- LADO DERECHO (INFO) --- */
+.infoSection {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  color: var(--fg-text);
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--fgt-bg-255-255-255-01);
+  border: none;
+  color: var(--fg-text);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 20;
+}
+
+.closeButton:hover {
+  background-color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 10px 0;
+  color: var(--fg-text);
+}
+
+.subtitleWrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.subtitleBar {
+  width: 30px;
+  height: 4px;
+  background-color: #fbbf24;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--fg-gold-text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sectionLabel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fg-text);
+  margin-bottom: 10px;
+}
+
+.descriptionBox {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg-text-soft);
+  border-top: 1px solid var(--fgt-border-255-255-255-01);
+  border-bottom: 1px solid var(--fgt-border-255-255-255-01);
+  padding: 15px 0;
+  margin-bottom: auto; /* Empuja el botón al fondo */
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Scrollbar fina para descripción */
+.descriptionBox::-webkit-scrollbar { width: 4px; }
+.descriptionBox::-webkit-scrollbar-thumb { background: var(--fgt-bg-4b5563); border-radius: 2px; }
+
+.actionButton {
+  margin-top: 20px;
+  width: 100%;
+  padding: 16px;
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.actionButton:hover {
+  background-color: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3);
+}
+
+/* Adaptación Móvil */
+@media (max-width: 768px) {
+  .modalContent { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+  .mediaSection { min-height: 250px; flex: none; }
+  .infoSection { padding: 25px; }
+}

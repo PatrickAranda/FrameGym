@@ -1,0 +1,427 @@
+/* =========================================================================
+   Onboarding del socio: candado del navbar, pantalla de bloqueo y tour.
+   Usa los tokens del tema (--fg-*) para verse bien en oscuro y claro.
+   ========================================================================= */
+
+/* ---------------------------------------------------------------- Navbar */
+.navLock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  vertical-align: middle;
+  color: var(--fg-gold-text, #fbbf24);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+/* ---------------------------------------------------------- Atlas + Atenea */
+.duo {
+  display: inline-flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.duoHead {
+  position: relative;
+  display: inline-flex;
+  border-radius: 50%;
+  padding: 3px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--fg-duo-ring) 28%, transparent), transparent 70%);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.duoHead + .duoHead {
+  margin-left: -10px;
+}
+
+.duoSpeaker {
+  z-index: 2;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg-duo-ring) 55%, transparent);
+}
+
+.duoListener {
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------- Pantalla de bloqueo */
+.lockOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999; /* debajo del navbar (1000): el menú sigue usable */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 96px 20px 24px;
+  background: color-mix(in srgb, var(--fg-bg, #050a18) 55%, transparent);
+  backdrop-filter: blur(10px) saturate(0.8);
+  -webkit-backdrop-filter: blur(10px) saturate(0.8);
+  animation: fgFadeIn 0.25s ease both;
+}
+
+.lockCard {
+  position: relative;
+  width: min(460px, 100%);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 28px 26px;
+  text-align: center;
+  color: var(--fg-text);
+  border-radius: 24px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, #1d3a8a 0%, #0b1736 48%, #050a18 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: fgPopIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.lockIcon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #050a18;
+  background: #fbbf24;
+  box-shadow: 0 6px 18px rgba(251, 191, 36, 0.35);
+}
+
+.lockTitle {
+  margin: 4px 0 0;
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+}
+
+.lockText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--fg-text-soft, #cbd5e1);
+}
+
+.lockList {
+  list-style: none;
+  margin: 4px 0 2px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+
+.lockList li {
+  position: relative;
+  padding: 8px 12px 8px 32px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--fg-text-2, #e2e8f0);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lockList li::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 3px;
+  border: 2px solid #fbbf24;
+}
+
+.lockActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.lockPrimary,
+.lockSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.lockPrimary {
+  flex: 1 1 180px;
+  color: #050a18;
+  background: #fbbf24;
+  box-shadow: 0 8px 22px rgba(251, 191, 36, 0.3);
+}
+
+.lockPrimary:hover {
+  transform: translateY(-1px);
+  background: #f59e0b;
+}
+
+.lockSecondary {
+  flex: 1 1 140px;
+  color: var(--fg-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lockSecondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* -------------------------------------------------------------------- Tour */
+.tourRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+.tourBlocker {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: transparent;
+  transition: background 0.25s ease;
+}
+
+.tourBlockerDim {
+  background: rgba(3, 6, 15, 0.62);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.tourSpotlight {
+  position: fixed;
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 3px #fbbf24,
+    0 0 24px 4px rgba(251, 191, 36, 0.35),
+    0 0 0 200vmax rgba(3, 6, 15, 0.62);
+  transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.tourCard {
+  position: fixed;
+  pointer-events: auto;
+  box-sizing: border-box;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  color: var(--fg-text);
+  background: var(--fg-surface, #0b1020);
+  border: 1px solid var(--fg-card-border, rgba(59, 130, 246, 0.22));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  transition: top 0.3s ease, left 0.3s ease;
+  animation: fgPopIn 0.25s ease both;
+}
+
+.tourLoading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+}
+
+.tourHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tourHeadText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.tourKicker {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--fg-gold-text, #fbbf24);
+}
+
+.tourSpeaker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+}
+
+.tourClose {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-text-muted);
+  cursor: pointer;
+}
+
+.tourClose:hover {
+  color: var(--fg-text);
+  border-color: var(--fg-card-border, rgba(59, 130, 246, 0.22));
+}
+
+.tourTitle {
+  margin: 12px 0 4px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.tourBody {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--fg-text-muted);
+}
+
+.tourProgress {
+  height: 4px;
+  margin: 14px 0 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--fg-text-muted) 18%, transparent);
+}
+
+.tourProgress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #fbbf24);
+  transition: width 0.3s ease;
+}
+
+.tourActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tourActionsLeft,
+.tourActionsRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tourActionsRight {
+  margin-left: auto;
+}
+
+.tourGhostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+  cursor: pointer;
+}
+
+.tourGhostBtn:hover {
+  color: var(--fg-text);
+  background: color-mix(in srgb, var(--fg-text-muted) 12%, transparent);
+}
+
+.tourIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--fg-card-border, rgba(59, 130, 246, 0.22));
+  background: transparent;
+  color: var(--fg-text);
+  cursor: pointer;
+}
+
+.tourPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #050a18;
+  background: #fbbf24;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.tourPrimaryBtn:hover {
+  background: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.tourPrimaryBtn:focus-visible,
+.tourIconBtn:focus-visible,
+.tourGhostBtn:focus-visible,
+.tourClose:focus-visible,
+.lockPrimary:focus-visible,
+.lockSecondary:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+@keyframes fgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fgPopIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lockOverlay,
+  .lockCard,
+  .tourCard,
+  .tourSpotlight,
+  .tourProgress span {
+    animation: none;
+    transition: none;
+  }
+}

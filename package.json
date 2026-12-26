@@ -1,0 +1,25 @@
+{
+  "name": "framegym-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -k -n \"BACKEND,ATLAS-PY,FRONTEND\" -c \"blue,magenta,yellow\" \"pnpm run dev:backend\" \"pnpm run dev:atlas\" \"pnpm run dev:frontend\"",
+    "dev:backend": "pnpm --dir apps/backend-api run start:dev",
+    "dev:frontend": "powershell -Command \"Start-Sleep -Seconds 4\" && pnpm --dir apps/web-client exec next dev -p 3001",
+    "dev:atlas": "cd apps/atlas-python && .\\.venv\\Scripts\\python.exe main.py",
+    "setup:atlas": "cd apps/atlas-python && (python -m venv .venv || py -3.11 -m venv .venv) && .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.20.0",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=10.20.0"
+  }
+}

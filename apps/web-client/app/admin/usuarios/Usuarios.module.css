@@ -1,0 +1,1098 @@
+/* apps/web-client/app/admin/usuarios/Usuarios.module.css */
+
+.adminLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--fgt-bg-070a14);
+  color: var(--fg-text-3);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mainViewport {
+  margin-left: 260px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.topHeader {
+  height: 80px;
+  border-bottom: 1px solid var(--fgt-border-255-255-255-008);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background-color: var(--fgt-bg-090e1c);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.greetingBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.greetingSub {
+  font-size: 0.75rem;
+  color: var(--fg-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.greetingTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg-text);
+  margin: 0;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.refreshBtn {
+  background-color: var(--fgt-bg-0c1223);
+  color: var(--fg-text-soft);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.refreshBtn:hover {
+  border-color: var(--fgt-border-245-185-33-04);
+  color: var(--fg-gold-text);
+}
+
+.periodSelect {
+  background-color: var(--fgt-bg-0c1223);
+  color: var(--fg-text-soft);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.periodSelect:hover,
+.periodSelect:focus {
+  border-color: var(--fgt-border-245-185-33-045);
+}
+
+.dashboardContent {
+  padding: 28px 32px 48px 32px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ===================================================
+   1. TARJETAS KPI
+   =================================================== */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.kpiCard {
+  background-color: var(--fgt-bg-0c1223);
+  border: 1px solid var(--fgt-border-255-255-255-006);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 142px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kpiCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--fgt-border-245-185-33-03);
+}
+
+.kpiTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.kpiIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--fgt-bg-245-185-33-012);
+  color: var(--fg-gold-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpiTrendBadge {
+  background-color: var(--fgt-bg-16-185-129-012);
+  color: var(--fgt-text-34d399);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 50px;
+}
+
+.kpiLabel {
+  font-size: 0.78rem;
+  color: var(--fgt-text-8b93a7);
+  margin-bottom: 4px;
+}
+
+.kpiValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--fg-text);
+  margin-bottom: 4px;
+}
+
+.kpiSubtext {
+  font-size: 0.72rem;
+  color: var(--fg-text-faint);
+}
+
+/* ===================================================
+   2. GRÁFICO DE INGRESO DE USUARIOS
+   =================================================== */
+.chartCard {
+  background-color: var(--fgt-bg-0c1223);
+  border: 1px solid var(--fgt-border-255-255-255-006);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cardTitleGroup h3 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fg-text);
+}
+
+.cardTitleGroup span {
+  font-size: 0.76rem;
+  color: var(--fg-text-dim);
+}
+
+.chartLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--fg-text-muted);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--fgt-bg-f5b921);
+}
+
+.chartContainer {
+  width: 100%;
+  height: 205px;
+}
+
+/* ===================================================
+   3. BUSCADOR Y FILTROS ROBUSTOS
+   =================================================== */
+.filterPanel {
+  background-color: var(--fgt-bg-0d1427);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.searchBarRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.inputWrapper {
+  background-color: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--fgt-border-f5b921);
+}
+
+.searchInput {
+  border: none;
+  flex: 1;
+  font-size: 0.88rem;
+  outline: none;
+  color: var(--fg-text);
+  background: transparent;
+}
+
+.clearBtn {
+  background: none;
+  border: none;
+  color: var(--fg-text-dim);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.resultsCounter {
+  font-size: 0.82rem;
+  color: var(--fg-text-muted);
+}
+
+.resultsCounter strong {
+  color: var(--fg-gold-text);
+}
+
+.filtersGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.filterItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filterItem label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filterSelect {
+  background-color: var(--fgt-bg-070a14);
+  color: var(--fg-text-3);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.filterSelect:focus {
+  border-color: var(--fgt-border-f5b921);
+}
+
+/* ===================================================
+   4. LISTA DE USUARIOS
+   =================================================== */
+.listContainer {
+  background-color: var(--fgt-bg-0d1427);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 600px;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px var(--fgt-shadow-0-0-0-04);
+}
+
+.userRow {
+  background-color: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-006);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.2s ease;
+}
+
+.userRow:hover {
+  background-color: var(--fgt-bg-255-255-255-002);
+  border-color: var(--fgt-border-245-185-33-035);
+}
+
+.userData {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar img,
+.avatarPlaceholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.avatarPlaceholder {
+  background-color: var(--fgt-bg-245-185-33-015);
+  color: var(--fg-gold-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  border: 1px solid var(--fgt-border-245-185-33-03);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.name {
+  font-weight: 700;
+  color: var(--fg-text);
+  font-size: 0.98rem;
+}
+
+.roleBadge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 50px;
+  letter-spacing: 0.4px;
+}
+
+.roleAdmin {
+  background: var(--fgt-bg-245-185-33-02);
+  color: var(--fg-gold-text);
+  border: 1px solid var(--fgt-border-245-185-33-04);
+}
+
+.roleStaff {
+  background: var(--fgt-bg-59-130-246-02);
+  color: var(--fgt-text-60a5fa);
+  border: 1px solid var(--fgt-border-59-130-246-04);
+}
+
+.roleSocio {
+  background: var(--fgt-bg-16-185-129-02);
+  color: var(--fgt-text-34d399);
+  border: 1px solid var(--fgt-border-16-185-129-04);
+}
+
+.roleUsuario {
+  background: var(--fgt-bg-148-163-184-015);
+  color: var(--fg-text-soft);
+  border: 1px solid var(--fgt-border-148-163-184-03);
+}
+
+.badgeDisabled {
+  background-color: var(--fgt-bg-239-68-68-015);
+  color: var(--fgt-text-f87171);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 50px;
+  border: 1px solid var(--fgt-border-239-68-68-035);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--fg-text-dim);
+}
+
+.rut {
+  color: var(--fg-text-muted);
+  font-family: monospace;
+}
+
+.pillsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.planBadgeActive,
+.planBadgeNone,
+.branchBadge,
+.tenureBadge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.planBadgeActive {
+  background: var(--fgt-bg-16-185-129-012);
+  color: var(--fgt-text-34d399);
+}
+
+.planBadgeNone {
+  background: var(--fgt-bg-255-255-255-005);
+  color: var(--fg-text-dim);
+}
+
+.branchBadge {
+  background: var(--fgt-bg-245-185-33-01);
+  color: var(--fg-gold-text);
+}
+
+.tenureBadge {
+  background: var(--fgt-bg-255-255-255-004);
+  color: var(--fg-text-muted);
+}
+
+.viewButton {
+  background-color: var(--fgt-bg-245-185-33-01);
+  color: var(--fg-gold-text);
+  border: 1px solid var(--fgt-border-245-185-33-04);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.viewButton:hover {
+  background-color: var(--fgt-bg-f5b921);
+  color: #07090c;
+}
+
+.noResults,
+.loadingText {
+  text-align: center;
+  color: var(--fg-text-dim);
+  padding: 40px 0;
+  font-weight: 500;
+}
+
+/* ===================================================
+   5. MODAL DE EXPEDIENTE COMPLETO (2 COLUMNAS)
+   =================================================== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--fgt-bg-0-0-0-078);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+}
+
+.modalContentWide {
+  background-color: var(--fgt-bg-0d1427);
+  width: 100%;
+  max-width: 880px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px var(--fgt-shadow-0-0-0-07);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: var(--fgt-bg-090e1c);
+  border-bottom: 1px solid var(--fgt-border-255-255-255-008);
+}
+
+.modalHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--fg-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.closeModalBtn {
+  background: var(--fgt-bg-255-255-255-006);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: var(--fg-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeModalBtn:hover {
+  background-color: var(--fgt-bg-239-68-68-025);
+  color: var(--fgt-text-f87171);
+}
+
+.modalBodyGrid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 24px;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modalLeftCol {
+  background-color: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-006);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.modalAvatarContainer {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--fgt-border-f5b921);
+  margin-bottom: 12px;
+}
+
+.bigAvatar,
+.bigAvatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bigAvatarPlaceholder {
+  background-color: var(--fgt-bg-245-185-33-015);
+  color: var(--fg-gold-text);
+  font-size: 2.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalName {
+  color: var(--fg-text);
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin: 0 0 4px 0;
+}
+
+.modalRutTag {
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: var(--fg-gold-text);
+  background: var(--fgt-bg-245-185-33-01);
+  padding: 2px 10px;
+  border-radius: 50px;
+  margin-bottom: 4px;
+}
+
+.modalEmailText {
+  font-size: 0.8rem;
+  color: var(--fg-text-muted);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.statusChipRow {
+  margin-bottom: 14px;
+}
+
+.statusChipActive {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fgt-text-34d399);
+  background: var(--fgt-bg-16-185-129-012);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.statusChipInactive {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fgt-text-f87171);
+  background: var(--fgt-bg-239-68-68-015);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.roleControlBox {
+  width: 100%;
+  text-align: left;
+  background: var(--fgt-bg-0d1427);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.roleControlBox label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--fg-gold-text);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.roleSpinnerSelect {
+  width: 100%;
+  background: var(--fgt-bg-070a14);
+  color: var(--fg-text);
+  border: 1px solid var(--fgt-border-245-185-33-035);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.modalActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.activateBtn,
+.disableBtn,
+.deleteBtn,
+.editButton {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.editButton {
+  background-color: var(--fgt-bg-f5b921);
+  color: #07090c;
+  border: none;
+}
+.editButton:hover {
+  background-color: var(--fgt-bg-e0a81e);
+}
+
+.disableBtn {
+  background-color: var(--fgt-bg-245-158-11-014);
+  color: var(--fg-gold-text);
+  border: 1px solid var(--fgt-border-245-158-11-035);
+}
+.disableBtn:hover {
+  background-color: var(--fgt-bg-245-158-11-025);
+}
+
+.activateBtn {
+  background-color: var(--fgt-bg-16-185-129-015);
+  color: var(--fgt-text-34d399);
+  border: 1px solid var(--fgt-border-16-185-129-035);
+}
+.activateBtn:hover {
+  background-color: var(--fgt-bg-16-185-129-025);
+}
+
+.deleteBtn {
+  background-color: var(--fgt-bg-239-68-68-014);
+  color: var(--fgt-text-f87171);
+  border: 1px solid var(--fgt-border-239-68-68-035);
+}
+.deleteBtn:hover {
+  background-color: var(--fgt-bg-ef4444);
+  color: #ffffff;
+}
+
+/* COLUMNA DERECHA DEL MODAL */
+.modalRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailCardSection {
+  background-color: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-006);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.detailSectionTitle {
+  margin: 0 0 12px 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--fg-text-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--fgt-border-255-255-255-006);
+  padding-bottom: 8px;
+}
+
+.detailGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detailGrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.detailBox {
+  background: var(--fgt-bg-0d1427);
+  border: 1px solid var(--fgt-border-255-255-255-005);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detailBox span {
+  font-size: 0.7rem;
+  color: var(--fg-text-dim);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.detailBox strong {
+  font-size: 0.92rem;
+  color: var(--fg-text);
+  font-weight: 700;
+}
+
+.detailBox small {
+  font-size: 0.74rem;
+  color: var(--fg-text-muted);
+}
+
+/* Formulario de edición en el modal */
+.editFormContainer {
+  background: var(--fgt-bg-070a14);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editFormTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--fg-gold-text);
+  text-transform: uppercase;
+}
+
+.editGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.editField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.editField label {
+  font-size: 0.72rem;
+  color: var(--fg-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.editInput {
+  width: 100%;
+  padding: 9px 12px;
+  background-color: var(--fgt-bg-0d1427);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 8px;
+  color: var(--fg-text);
+  font-size: 0.85rem;
+}
+
+.editInput:focus {
+  outline: none;
+  border-color: var(--fgt-border-f5b921);
+}
+
+.editActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.saveBtn,
+.cancelBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.saveBtn {
+  background-color: var(--fgt-bg-f5b921);
+  color: #07090c;
+}
+
+.cancelBtn {
+  background-color: var(--fgt-bg-255-255-255-008);
+  color: var(--fg-text-muted);
+}
+
+/* Modal Confirmación */
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--fgt-bg-0-0-0-078);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.confirmCard {
+  background-color: var(--fgt-bg-0d1427);
+  padding: 24px;
+  border-radius: 14px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  box-shadow: 0 20px 40px var(--fgt-shadow-0-0-0-06);
+}
+
+.confirmCancelBtn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--fgt-border-255-255-255-015);
+  background-color: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg-text-muted);
+  font-size: 0.85rem;
+}
+
+.confirmPrimaryBtn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--fgt-bg-f5b921);
+  color: #07090c;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.confirmDangerBtn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--fgt-bg-ef4444);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1100px) {
+  .kpiGrid,
+  .filtersGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .mainViewport {
+    margin-left: 0;
+  }
+  .modalBodyGrid {
+    grid-template-columns: 1fr;
+  }
+  .kpiGrid,
+  .filtersGrid,
+  .detailGrid2,
+  .detailGrid3,
+  .editGrid2 {
+    grid-template-columns: 1fr;
+  }
+  .userRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .viewButton {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* =========================================================================
+   LÍNEA ESTÉTICA ADMIN (tema oscuro / claro) — ver app/admin/admin-ui.css
+   ========================================================================= */
+.adminLayout {
+  background: var(--adm-page-bg);
+  background-attachment: fixed;
+}
+.mainViewport {
+  background: transparent;
+}
+.topHeader {
+  background: var(--adm-header-bg);
+  border-bottom-color: var(--adm-header-border);
+  backdrop-filter: blur(14px);
+}
+.greetingSub {
+  color: var(--adm-gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.greetingTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.kpiCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--adm-kpi-bg);
+  border: 1px solid var(--adm-kpi-border);
+  box-shadow: var(--adm-card-shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.kpiCard::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.kpiCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--adm-card-border-hover);
+  box-shadow: var(--adm-card-shadow-hover);
+}
+.chartCard,
+.filterPanel,
+.listContainer {
+  background: var(--adm-card-bg);
+  border-color: var(--adm-card-border);
+  box-shadow: var(--adm-card-shadow);
+}
+.modalContentWide,
+.confirmCard {
+  background: var(--adm-modal-bg);
+  border-color: var(--adm-card-border);
+  animation: adm-modal-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.confirmOverlay,
+.modalOverlay {
+  background: var(--adm-backdrop);
+  backdrop-filter: blur(6px);
+  animation: adm-fade-in 0.22s ease;
+}
+.kpiValue {
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.kpiIconBox {
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 55%, #f59e0b 100%);
+  color: #080a0e;
+  box-shadow: 0 6px 14px rgba(245, 158, 11, 0.28);
+}
+
+.periodSelectWrap {
+  width: 190px;
+}

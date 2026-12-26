@@ -1,0 +1,1003 @@
+/* apps/web-client/app/register/Register.module.css */
+
+.container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--fgt-bg-060913);
+  color: var(--fg-text-3);
+  color-scheme: dark;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================================================================
+   COLUMNA IZQUIERDA (IMAGEN ATLETA.JPG + TEXTOS EDITORIALES)
+   ========================================================================= */
+.infoPanel {
+  flex: 1.05;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.2rem 3.8rem;
+  background-color: var(--fgt-bg-070b17);
+  background-image: url('/images/atleta.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  border-right: 1px solid var(--fgt-border-255-255-255-005);
+}
+
+.athleteBgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--fgt-bg-6-10-22-088) 0%,
+    var(--fgt-bg-6-10-22-055) 48%,
+    var(--fgt-bg-5-8-18-092) 100%
+  );
+  z-index: 1;
+}
+
+.infoTopContent,
+.infoBottomContent {
+  position: relative;
+  z-index: 2;
+}
+
+.logoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--fgt-bg-8-12-24-082);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  padding: 10px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 3.8rem;
+}
+
+.logoImg {
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--fg-text);
+}
+
+.logoAccent {
+  color: var(--fgt-text-f5c518);
+}
+
+.heroTextBlock {
+  max-width: 470px;
+}
+
+.kickerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.1rem;
+}
+
+.kickerLine {
+  width: 24px;
+  height: 2px;
+  background-color: #f5c518;
+}
+
+.kickerLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--fg-text-soft);
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: 3.35rem;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  color: var(--fg-text);
+  margin: 0 0 1.35rem 0;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--fg-text-muted);
+  margin: 0;
+}
+
+.sessionHighlightCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.4rem;
+}
+
+.sessionIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--fgt-bg-15-23-42-085);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  color: var(--fgt-text-f5c518);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sessionHighlightCard strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--fg-text);
+  margin-bottom: 2px;
+}
+
+.sessionHighlightCard p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--fg-text-muted);
+}
+
+.bottomDivider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--fgt-bg-255-255-255-008);
+  margin-bottom: 1rem;
+}
+
+.disciplineCaption {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--fg-text-dim);
+  text-transform: uppercase;
+}
+
+/* =========================================================================
+   COLUMNA DERECHA (FORMULARIO DE REGISTRO OSCURO)
+   ========================================================================= */
+.formPanel {
+  flex: 1.25;
+  background-color: var(--fgt-bg-060913);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.2rem 4rem;
+}
+
+.topAuthSwitch {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--fg-text-muted);
+}
+
+.topThemeToggle {
+  margin-left: 10px;
+}
+
+.topAuthSwitch a {
+  color: var(--fgt-text-f5c518);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.topAuthSwitch a:hover {
+  text-decoration: underline;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+  padding: 1.5rem 0;
+}
+
+.formHeaderBlock {
+  margin-bottom: 1.8rem;
+}
+
+.formKicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: var(--fg-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.formTitle {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--fg-text);
+  margin: 0 0 6px 0;
+}
+
+.formSubtitle {
+  font-size: 0.9rem;
+  color: var(--fg-text-dim);
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.15rem;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.inputGroup label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fg-text-soft);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--fg-text-dim);
+  font-size: 1rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.inputGroup input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  background-color: var(--fgt-bg-0e1422);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 10px;
+  padding: 0 2.6rem 0 2.65rem;
+  color: var(--fg-text-3);
+  font-size: 0.88rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputGroup input::placeholder {
+  color: var(--fg-text-faint);
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: #f5c518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.12);
+}
+
+/* =========================================================================
+   CORRECCIÓN 3: PREFIJO TELEFÓNICO +56 9 PERFECTAMENTE ALINEADO EN BLOQUE
+   ========================================================================= */
+.phoneFieldGroup {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  background-color: var(--fgt-bg-0e1422);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 10px;
+  padding: 0 12px 0 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phoneFieldGroup:focus-within {
+  border-color: #f5c518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.12);
+}
+
+.phoneIconBox {
+  color: var(--fg-text-dim);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.phonePrefixBadge {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--fgt-text-f5c518);
+  padding-right: 10px;
+  margin-right: 10px;
+  border-right: 1px solid var(--fgt-border-255-255-255-012);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.phoneCleanInput {
+  flex: 1;
+  height: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  color: var(--fg-text-3) !important;
+  font-size: 0.88rem !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.phoneCleanInput::placeholder {
+  color: var(--fg-text-faint);
+}
+
+/* =========================================================================
+   CORRECCIÓN 1: SPINNER PERSONALIZADO DE COMUNAS CON SCROLLBAR OSCURO/DORADO
+   ========================================================================= */
+.customSelectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.customSelectTrigger {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  background-color: var(--fgt-bg-0e1422);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 10px;
+  padding: 0 2.4rem 0 2.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.customSelectTrigger:hover,
+.customSelectTriggerOpen {
+  border-color: #f5c518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.12);
+}
+
+.selectedComunaText {
+  font-size: 0.88rem;
+  color: var(--fg-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.placeholderComunaText {
+  font-size: 0.88rem;
+  color: var(--fg-text-faint);
+}
+
+.selectChevron {
+  position: absolute;
+  right: 14px;
+  color: var(--fg-text-dim);
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.selectChevronRotated {
+  transform: rotate(180deg);
+  color: var(--fgt-text-f5c518);
+}
+
+.customSelectDropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  background-color: var(--fg-surface);
+  border: 1px solid rgba(245, 197, 24, 0.4);
+  border-radius: 12px;
+  padding: 6px;
+  box-sizing: border-box;
+  box-shadow: 0 18px 40px var(--fgt-shadow-0-0-0-08);
+  z-index: 500;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 24, 0.45) var(--fgt-bg-060913);
+}
+
+.customSelectDropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.customSelectDropdown::-webkit-scrollbar-track {
+  background: var(--fgt-bg-060913);
+  border-radius: 99px;
+}
+
+.customSelectDropdown::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 24, 0.45);
+  border-radius: 99px;
+}
+
+.customSelectDropdown::-webkit-scrollbar-thumb:hover {
+  background: #f5c518;
+}
+
+.customSelectOption {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--fg-text-soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.customSelectOption:hover {
+  background-color: rgba(245, 197, 24, 0.12);
+  color: var(--fg-text);
+}
+
+.customSelectOptionActive {
+  background-color: rgba(245, 197, 24, 0.18);
+  color: var(--fgt-text-f5c518);
+  font-weight: 700;
+}
+
+/* Botón de ojo para ver contraseña */
+.eyeButton {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--fg-text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color 0.18s ease;
+}
+
+.eyeButton:hover {
+  color: var(--fgt-text-f5c518);
+}
+
+.passwordHint {
+  font-size: 0.74rem;
+  color: var(--fg-text-dim);
+  margin-top: -4px;
+}
+
+/* Casilla Términos y Condiciones */
+.termsRow {
+  margin-top: 2px;
+}
+
+.tcCheckboxLabel {
+  display: flex;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--fg-text-muted);
+  user-select: none;
+}
+
+.tcCheckboxInput {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--fgt-border-255-255-255-022);
+  border-radius: 5px;
+  background-color: var(--fgt-bg-0e1422);
+  margin-right: 9px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.tcCheckboxEnabled {
+  border-color: #f5c518;
+}
+
+.tcCheckboxInput:checked {
+  background-color: #f5c518;
+  border-color: #f5c518;
+}
+
+.tcCheckboxInput:checked::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 5px;
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  border-left: 2.5px solid var(--fgt-border-060913);
+  border-bottom: 2.5px solid var(--fgt-border-060913);
+  transform: rotate(-45deg);
+}
+
+.tcLinkBtn {
+  background: none;
+  border: none;
+  color: var(--fg-text-soft);
+  text-decoration: underline;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 4px;
+  padding: 0;
+}
+
+.tcLinkBtn:hover {
+  color: var(--fgt-text-f5c518);
+}
+
+/* Botón Principal Amarillo */
+.submitButton {
+  margin-top: 4px;
+  padding: 0.95rem 1.5rem;
+  background-color: #f5c518;
+  color: #060913;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 24px rgba(245, 197, 24, 0.2);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: #eab308;
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  background-color: var(--fgt-bg-1e293b);
+  color: var(--fg-text-dim);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.securityNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--fg-text-dim);
+  margin-top: 2px;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--fg-text-faint);
+  padding-top: 1rem;
+}
+
+.formFooterLinks {
+  display: flex;
+  gap: 18px;
+}
+
+.formFooterLinks a,
+.footerLinkBtn {
+  background: none;
+  border: none;
+  color: var(--fg-text-dim);
+  text-decoration: none;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.formFooterLinks a:hover,
+.footerLinkBtn:hover {
+  color: var(--fg-text-soft);
+}
+
+/* =========================================================================
+   CORRECCIÓN 2: MODAL DE TÉRMINOS Y CONDICIONES MÁS GRANDE Y ESTILIZADO
+   ========================================================================= */
+.tcBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--fgt-bg-3-6-14-086);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.tcModal {
+  background: linear-gradient(160deg, var(--fgt-bg-0d1326) 0%, var(--fgt-bg-070b16) 100%);
+  border: 1px solid rgba(245, 197, 24, 0.38);
+  color: var(--fg-text-3);
+  padding: 2rem 2.2rem;
+  border-radius: 22px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 28px 70px var(--fgt-shadow-0-0-0-085);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.tcModalTopBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tcModalHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tcModalKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--fgt-text-f5c518);
+}
+
+.tcModalHeader h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.tcCloseIconBtn {
+  background-color: var(--fgt-bg-255-255-255-006);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  color: var(--fg-text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tcCloseIconBtn:hover {
+  color: var(--fgt-text-f5c518);
+  border-color: rgba(245, 197, 24, 0.45);
+}
+
+/* Scrollbar oscuro y dorado para el contenedor de Términos y Condiciones */
+.tcContentMinimalScroll {
+  max-height: 440px;
+  overflow-y: auto;
+  background-color: var(--fgt-bg-060913);
+  padding: 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 24, 0.45) var(--fgt-bg-060913);
+}
+
+.tcContentMinimalScroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.tcContentMinimalScroll::-webkit-scrollbar-track {
+  background: var(--fgt-bg-060913);
+  border-radius: 99px;
+}
+
+.tcContentMinimalScroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 24, 0.42);
+  border-radius: 99px;
+}
+
+.tcContentMinimalScroll::-webkit-scrollbar-thumb:hover {
+  background: #f5c518;
+}
+
+.tcIntroBanner {
+  background: linear-gradient(135deg, rgba(245, 197, 24, 0.12), rgba(245, 197, 24, 0.04));
+  border-left: 3px solid #f5c518;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--fg-text-2);
+}
+
+.tcSectionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tcSectionCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-006);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.tcSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tcSectionNum {
+  background-color: rgba(245, 197, 24, 0.16);
+  border: 1px solid rgba(245, 197, 24, 0.4);
+  color: var(--fgt-text-f5c518);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tcSectionHeader h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--fg-text);
+}
+
+.tcBulletList {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tcBulletList li {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--fg-text-soft);
+}
+
+.tcEndFooterNote {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--fg-text-dim);
+  padding-top: 6px;
+}
+
+.tcScrollMsg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: rgba(245, 197, 24, 0.1);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  color: var(--fgt-text-f5c518);
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tcScrollUnlocked {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--fgt-text-34d399);
+}
+
+.tcModalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.tcDeclineButton {
+  background-color: var(--fgt-bg-255-255-255-008);
+  color: var(--fg-text-soft);
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 0.78rem 1.4rem;
+  cursor: pointer;
+}
+
+.tcAcceptButton {
+  background-color: #f5c518;
+  color: #060913;
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
+  padding: 0.78rem 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tcAcceptButton:disabled {
+  background-color: var(--fgt-bg-1e293b);
+  color: var(--fg-text-dim);
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================= */
+@media (max-width: 960px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .infoPanel {
+    padding: 2.2rem 1.8rem;
+    min-height: 360px;
+  }
+
+  .headline {
+    font-size: 2.3rem;
+  }
+
+  .formPanel {
+    padding: 2rem 1.5rem;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================================================
+   PASO 2: VERIFICACIÓN DEL CORREO (mismo código de Mi Cuenta)
+   ========================================================================= */
+.verifyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 460px;
+  margin: 0 auto;
+  animation: verifyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes verifyIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.verifyIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.2rem;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-gold-text);
+  background: var(--fg-badge-bg);
+  border: 1px solid var(--fg-badge-border);
+  animation: iconPop 2.8s ease-in-out infinite;
+}
+
+@keyframes iconPop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-4deg); }
+}
+
+.verifyCard .formSubtitle {
+  line-height: 1.55;
+  max-width: 380px;
+}
+
+.verifyCard .formSubtitle strong {
+  color: var(--fg-text);
+}
+
+.verifyCode {
+  margin: 1.8rem 0 1.4rem;
+}
+
+.verifyButton {
+  width: 100%;
+}
+
+.verifyActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.1rem;
+}
+
+.verifyLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--fg-gold-text);
+  cursor: pointer;
+}
+
+.verifyLinkBtn:disabled {
+  color: var(--fg-text-dim);
+  cursor: not-allowed;
+}
+
+.verifyHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 1.6rem 0 0;
+  font-size: 0.76rem;
+  color: var(--fg-text-dim);
+}
+
+@media (max-width: 520px) {
+  .verifyActions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verifyCard,
+  .verifyIcon {
+    animation: none;
+  }
+}

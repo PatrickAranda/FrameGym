@@ -1,0 +1,284 @@
+/* =========================================================================
+   ESCÁNER QR DEL PUNTO DE RETIRO
+   Usa las variables del panel admin (admin-ui.css), así sigue el tema claro
+   y oscuro igual que el resto de las tarjetas.
+   ========================================================================= */
+
+.card {
+  background: var(--adm-card-bg);
+  border: 1px solid var(--adm-card-border);
+  border-top: 4px solid var(--adm-gold);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: var(--adm-card-shadow);
+  color: var(--fg-text);
+  margin-bottom: 2.5rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.headText {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-text);
+}
+
+.titleIcon {
+  flex: 0 0 auto;
+  color: var(--adm-gold);
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--fg-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnCamera {
+  background: var(--adm-gold-soft);
+  color: var(--adm-gold);
+  border: 1px solid var(--adm-gold-border);
+}
+
+.btnStop {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.btnGold {
+  background: #fbbf24;
+  color: #07090c;
+  flex: 1 0 auto;
+}
+
+.btnConfirm {
+  background: #10b981;
+  color: #ffffff;
+}
+
+/* ---------- Cámara ---------- */
+.cameraBox {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  background: var(--adm-inset-bg);
+  border: 1px solid var(--adm-inset-border);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.video {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 10px;
+  border: 3px solid #fbbf24;
+}
+
+.cameraHint {
+  color: var(--adm-gold);
+  font-size: 0.85rem;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+/* ---------- Buscador manual ---------- */
+.searchForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--adm-inset-border);
+  background: var(--adm-inset-bg);
+  color: var(--fg-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--fg-text-dim);
+}
+
+.input:focus {
+  border-color: var(--adm-gold-border);
+  box-shadow: 0 0 0 3px var(--adm-gold-soft);
+}
+
+.error {
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ---------- Resultado ---------- */
+.result {
+  margin-top: 1.5rem;
+  padding: 1.4rem;
+  background: var(--adm-inset-bg);
+  border: 1px solid var(--adm-gold-border);
+  border-radius: 14px;
+}
+
+.resultHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--adm-inset-border);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.resultInfo {
+  min-width: 0;
+}
+
+.folio {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--fg-text-muted);
+  text-transform: uppercase;
+}
+
+.customer {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.branch {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.status {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 900;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.statusDone {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+}
+
+.statusPending {
+  background: var(--adm-gold-soft);
+  color: var(--adm-gold);
+}
+
+.items {
+  margin-bottom: 1rem;
+}
+
+.itemsLabel {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--fg-text-muted);
+}
+
+.itemsList {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+  font-weight: 600;
+}
+
+.itemsList li {
+  margin-bottom: 4px;
+}
+
+.resultFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--adm-inset-border);
+}
+
+.total {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .card {
+    padding: 1.2rem 1rem;
+  }
+
+  .title {
+    font-size: 1.05rem;
+    align-items: flex-start;
+  }
+
+  .head > .btn,
+  .resultFoot > .btn {
+    width: 100%;
+  }
+
+  .btnGold {
+    width: 100%;
+  }
+}

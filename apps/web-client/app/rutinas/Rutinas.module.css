@@ -1,0 +1,2034 @@
+/* =========================================================================
+   1. PALETA OFICIAL FRAMEGYM (#050a18, #0b1020, #13192b, #fbbf24)
+   ========================================================================= */
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--fg-bg);
+  color: var(--fg-text);
+  font-family: 'Inter', 'Arial', sans-serif;
+  padding-bottom: 6rem;
+}
+
+.mainContainer {
+  max-width: 1320px;
+  width: 94%;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.loadingScreen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fg-bg);
+  color: var(--fg-gold-text);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  gap: 1.2rem;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.loadingIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: contain;
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================================
+   2. TARJETAS COMPACTAS DE "MIS RUTINAS" Y "RECOMENDADAS"
+      (DEGRADADO AZUL Y NEGRO + MANCUERNA AMARILLA SIN CORTE EN HOVER)
+   ========================================================================= */
+.topRoutinesDeck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.deckColumnCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 20px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 16px 36px var(--fgt-shadow-0-0-0-04);
+  min-width: 0;
+}
+
+.deckHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.deckKicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--fg-gold-text);
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.deckTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.newRoutineGoldBtn {
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.newRoutineGoldBtn:hover {
+  background-color: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.iconRefreshBtn {
+  background-color: var(--fg-surface-2);
+  color: var(--fg-text-muted);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.iconRefreshBtn:hover {
+  color: var(--fg-gold-text);
+  border-color: #fbbf24;
+}
+
+.compactCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.85rem;
+  max-height: 235px;
+  overflow-y: auto;
+  /* Espacio interno de seguridad para que el hover y el borde activo nunca se corten */
+  padding: 6px 6px 8px 4px;
+  margin: -4px -2px 0 -4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.45) var(--fgt-bg-060a14);
+}
+
+.compactCardsGrid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.compactCardsGrid::-webkit-scrollbar-track {
+  background: var(--fgt-bg-060a14);
+  border-radius: 999px;
+}
+
+.compactCardsGrid::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+}
+
+.gradientRoutineCard {
+  background: var(--fg-card-gradient);
+  border: 1px solid var(--fg-card-border);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--fg-card-shadow);
+}
+
+.gradientRoutineCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--fg-card-border-hover);
+  box-shadow: var(--fg-card-shadow-hover);
+}
+
+.gradientRoutineCardActive {
+  border-color: var(--fg-gold-line);
+  box-shadow: var(--fg-card-active-shadow);
+}
+
+.routineCardLeft {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.yellowDumbbellBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--fg-badge-bg);
+  border: 1px solid var(--fg-badge-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.routineCardInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.routineCardInfo h4 {
+  margin: 0 0 3px 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--fg-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routineCardInfo p {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--fg-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routineCardActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.circleActionBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--fg-gold-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.circleActionBtn:hover {
+  background: #fbbf24;
+  color: #050a18;
+}
+
+.circleDeleteBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: var(--fgt-text-f87171);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.circleDeleteBtn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.verGoldPillBtn {
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.emptyDeckBox {
+  border: 1px dashed var(--fgt-border-255-255-255-012);
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-text-muted);
+  font-size: 0.82rem;
+}
+
+/* =========================================================================
+   3. WORKSPACE ESTILO HEVY (2 COLUMNAS: CREADOR / DETALLE + BIBLIOTECA)
+   ========================================================================= */
+.hevyWorkspaceGrid {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.hevyMainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.hevyTopActionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hevyBackTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hevyBackTitleGroup h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.backIconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  color: var(--fg-text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.backIconBtn:hover {
+  border-color: #fbbf24;
+  color: var(--fg-gold-text);
+}
+
+.hevyPrimaryGoldBtn {
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  border-radius: 10px;
+  padding: 0.72rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(251, 191, 36, 0.25);
+  transition: all 0.2s ease;
+}
+
+.hevyPrimaryGoldBtn:hover:not(:disabled) {
+  background-color: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.hevyTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hevyLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+}
+
+.hevyRoutineTitleInput {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  color: var(--fg-text);
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.hevyRoutineTitleInput:focus {
+  border-color: #fbbf24;
+}
+
+/* TARJETAS DE EJERCICIO EN EL CREADOR HEVY + DRAG & DROP CON LOS 6 PUNTOS */
+.hevyBuilderExercisesList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.hevyExerciseBuilderCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 14px 32px var(--fgt-shadow-0-0-0-035);
+  will-change: transform;
+}
+
+.hevyExerciseBuilderCardDragging {
+  opacity: 0.78;
+  border-color: #fbbf24 !important;
+  box-shadow: 0 20px 42px rgba(251, 191, 36, 0.24) !important;
+  z-index: 10;
+}
+
+.hevyExerciseBuilderCardDragOver {
+  border-color: rgba(251, 191, 36, 0.65) !important;
+}
+
+.hevyDragGripHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border-radius: 8px;
+  color: var(--fg-text-dim);
+  cursor: grab;
+  flex-shrink: 0;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.hevyDragGripHandle:hover {
+  color: var(--fg-gold-text);
+  background-color: rgba(251, 191, 36, 0.1);
+}
+
+.hevyDragGripHandle:active {
+  cursor: grabbing;
+}
+
+.hevyExCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hevyExHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hevyExHeaderLeft h3 {
+  margin: 0 0 2px 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.hevyExSubTag {
+  font-size: 0.74rem;
+  color: var(--fg-text-muted);
+  font-weight: 600;
+}
+
+.hevyRemoveExerciseBtn {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--fgt-text-f87171);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hevyRemoveExerciseBtn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.hevyNoteBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hevyNoteBlock label,
+.hevyRestBlock label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--fg-text-soft);
+}
+
+.hevyNoteTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  color: var(--fg-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+  outline: none;
+}
+
+.hevyNoteTextarea:focus {
+  border-color: #fbbf24;
+}
+
+.hevyRestBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.hevyRestSelect {
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  color: var(--fg-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.hevyRestSelect:focus {
+  border-color: #fbbf24;
+}
+
+/* TABLA DE SERIES ESTILO HEVY */
+.hevySetsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.hevySetsHeaderRow {
+  display: grid;
+  grid-template-columns: 60px 1.2fr 1fr 1fr 34px;
+  gap: 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--fg-text-muted);
+  letter-spacing: 0.5px;
+  padding: 0 6px;
+}
+
+.hevySetInputRow {
+  display: grid;
+  grid-template-columns: 60px 1.2fr 1fr 1fr 34px;
+  gap: 10px;
+  align-items: center;
+  padding: 6px;
+  border-radius: 10px;
+  background-color: var(--fgt-bg-19-25-43-055);
+}
+
+.hevySetNumBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  color: var(--fg-text);
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hevySetTypeSelect {
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--fg-text-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.hevyPillNumberInput {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 999px;
+  padding: 7px 12px;
+  text-align: center;
+  color: var(--fg-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.hevyPillNumberInput:focus {
+  border-color: #fbbf24;
+}
+
+.hevyRemoveSetCross {
+  background: none;
+  border: none;
+  color: var(--fg-text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hevyRemoveSetCross:hover {
+  color: var(--fgt-text-ef4444);
+}
+
+.hevyAddSerieBarBtn {
+  width: 100%;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 10px;
+  padding: 0.65rem;
+  color: var(--fg-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.hevyAddSerieBarBtn:hover {
+  border-color: #fbbf24;
+  color: var(--fg-gold-text);
+}
+
+.hevyEmptyBuilderBox {
+  background-color: var(--fg-surface);
+  border: 1px dashed var(--fgt-border-255-255-255-014);
+  border-radius: 18px;
+  padding: 3.2rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hevyEmptyBuilderBox h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.hevyEmptyBuilderBox p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.86rem;
+  color: var(--fg-text-muted);
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   4. COLUMNA DERECHA: RESUMEN + BIBLIOTECA CON GIFS ESTILO HEVY
+   ========================================================================= */
+.hevySidebarColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: sticky;
+  top: 90px;
+  min-width: 0;
+}
+
+.hevySummaryCompactCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hevySummaryCompactLeft h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.hevySummaryCompactMetrics {
+  display: flex;
+  gap: 20px;
+}
+
+.hevySummaryCompactMetrics span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--fg-text-muted);
+}
+
+.hevySummaryCompactMetrics strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.hevyAnatomyBadge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hevyLibraryCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hevyLibraryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hevyLibraryHeader h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.customExLinkBtn {
+  background: none;
+  border: none;
+  color: var(--fg-gold-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.customExLinkBtn:hover {
+  text-decoration: underline;
+}
+
+.hevyLibraryFilters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hevyLibSelect {
+  width: 100%;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: var(--fg-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.hevyLibSearchInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.hevyLibSearchInputWrap input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fg-text);
+  font-size: 0.84rem;
+  width: 100%;
+}
+
+.clearLibSearchBtn {
+  background: none;
+  border: none;
+  color: var(--fg-text-muted);
+  cursor: pointer;
+  display: flex;
+}
+
+.hevyLibraryScrollList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.45) var(--fgt-bg-060a14);
+}
+
+.hevyLibraryScrollList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hevyLibraryScrollList::-webkit-scrollbar-track {
+  background: var(--fgt-bg-060a14);
+  border-radius: 999px;
+}
+
+.hevyLibraryScrollList::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+}
+
+.hevyLibraryItemRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.hevyLibraryItemRow:hover {
+  background-color: var(--fg-surface-2);
+}
+
+.hevyLibPlusCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.hevyLibItemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hevyLibItemText strong {
+  font-size: 0.84rem;
+  color: var(--fg-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hevyLibItemText span {
+  font-size: 0.72rem;
+  color: var(--fg-text-muted);
+}
+
+.emptyLibText {
+  text-align: center;
+  color: var(--fg-text-dim);
+  font-size: 0.82rem;
+  padding: 1.5rem 0;
+}
+
+/* =========================================================================
+   5. AVATARES CIRCULARES DE GIF Y VISTA DETALLE ESTILO HEVY
+   ========================================================================= */
+.gifCircleSmall,
+.gifCircleMedium,
+.gifCircleLarge {
+  position: relative;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.gifCircleSmall {
+  width: 38px;
+  height: 38px;
+}
+
+.gifCircleMedium {
+  width: 44px;
+  height: 44px;
+}
+
+.gifCircleLarge {
+  width: 54px;
+  height: 54px;
+}
+
+.gifFallbackCircle {
+  background: radial-gradient(circle, var(--fgt-bg-1a2238) 0%, var(--fgt-bg-0f1526) 100%) !important;
+}
+
+.gifSkeletonPulse {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.gifCircleImg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hevyDetailExercisesCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.hevyDetailExerciseRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--fgt-border-255-255-255-006);
+}
+
+.hevyDetailExerciseRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hevyDetailExerciseInfo h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.hevyDetailSubRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--fg-text-soft);
+}
+
+.hevyRestInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-text-muted);
+}
+
+.hevyPinnedNotePreview {
+  margin: 6px 0 0 0;
+  font-size: 0.78rem;
+  color: var(--fg-gold-text);
+}
+
+.hevyCreatorCard,
+.hevySummarySideCard {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-009);
+  border-radius: 18px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hevyCreatorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hevyCreatorAvatar,
+.hevyCreatorAvatarFallback {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--fg-surface-2);
+  border: 1.5px solid #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hevyCreatorRow span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--fg-text-muted);
+}
+
+.hevyCreatorRow strong {
+  font-size: 0.98rem;
+  color: var(--fg-text);
+}
+
+.hevyFullWidthGoldBtn {
+  width: 100%;
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.hevyFullWidthSecondaryBtn {
+  width: 100%;
+  background-color: var(--fg-surface-2);
+  color: var(--fg-text-2);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hevyFullWidthSecondaryBtn:hover {
+  border-color: #fbbf24;
+  color: var(--fg-gold-text);
+}
+
+.hevySummarySideCard h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.hevySummaryStats3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fgt-border-255-255-255-008);
+}
+
+.hevySummaryStats3 span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--fg-text-muted);
+  margin-bottom: 3px;
+}
+
+.hevySummaryStats3 strong {
+  font-size: 1.05rem;
+  color: var(--fg-text);
+}
+
+.hevyMuscleBarsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hevyMuscleBarsHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--fg-text-muted);
+  font-weight: 700;
+}
+
+.hevyMuscleBarRow {
+  display: grid;
+  grid-template-columns: 95px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.hevyMuscleName {
+  color: var(--fg-text-2);
+  font-weight: 600;
+}
+
+.hevyMuscleTrack {
+  height: 10px;
+  background-color: var(--fg-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hevyMuscleFill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbbf24 0%, #3b82f6 100%);
+  border-radius: 999px;
+}
+
+.hevyMuscleCount {
+  text-align: right;
+  color: var(--fg-gold-text);
+}
+
+/* =========================================================================
+   6. MODAL DE EJERCICIO PERSONALIZADO Y FRAMEBOT FLOTANTE
+   ========================================================================= */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--fgt-bg-3-7-18-082);
+  backdrop-filter: blur(6px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.customExModal {
+  background-color: var(--fg-surface);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 440px;
+  padding: 1.4rem;
+}
+
+.customExModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.customExModalHeader h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fg-gold-text);
+}
+
+.closeModalBtn {
+  background: none;
+  border: none;
+  color: var(--fg-text-muted);
+  cursor: pointer;
+}
+
+.customExModalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.customExModalForm label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--fg-text-muted);
+  margin-bottom: 5px;
+}
+
+.customExModalForm input,
+.customExModalForm select {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--fg-text);
+  font-size: 0.88rem;
+}
+
+.customExModalFooter {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* BOTÓN FLOTANTE FRAMEBOT (UU FRAMEBOT) */
+.framebotFloatingTrigger {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background-color: #fbbf24;
+  color: #050a18;
+  border: 2px solid var(--fgt-border-050a18);
+  border-radius: 999px;
+  padding: 6px 18px 6px 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(251, 191, 36, 0.4);
+  z-index: 8000;
+  transition: transform 0.2s ease;
+}
+
+.framebotFloatingTrigger:hover {
+  transform: translateY(-2px);
+}
+
+.framebotCircleIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--fg-surface);
+  color: var(--fg-gold-text);
+  font-weight: 900;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.framebotTriggerLabel {
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.8px;
+}
+
+.framebotWindow {
+  position: fixed;
+  bottom: 84px;
+  right: 28px;
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  background-color: var(--fg-surface);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px var(--fgt-shadow-0-0-0-085);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 8500;
+}
+
+.framebotHeader {
+  padding: 14px 16px;
+  background-color: var(--fg-surface-2);
+  border-bottom: 1px solid var(--fgt-border-255-255-255-008);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.framebotHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.framebotHeaderLeft strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--fg-gold-text);
+}
+
+.framebotHeaderLeft span {
+  font-size: 0.72rem;
+  color: var(--fg-text-muted);
+}
+
+.framebotQuickPills {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  background-color: var(--fgt-bg-080c18);
+  border-bottom: 1px solid var(--fgt-border-255-255-255-006);
+}
+
+.framebotQuickChip {
+  background-color: var(--fg-surface-2);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--fg-gold-text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.framebotMessagesArea {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.botAiBubble {
+  align-self: flex-start;
+  background-color: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  color: var(--fg-text-2);
+  padding: 10px 13px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  max-width: 88%;
+}
+
+.botUserBubble {
+  align-self: flex-end;
+  background-color: #fbbf24;
+  color: #050a18;
+  font-weight: 700;
+  padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: 0.82rem;
+  max-width: 84%;
+}
+
+.botAttachmentList {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.botAttachmentItem {
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 8px;
+  padding: 6px 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.botAttachmentItem button {
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.framebotInputRow {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--fg-surface-2);
+  border-top: 1px solid var(--fgt-border-255-255-255-008);
+}
+
+.framebotInputRow input {
+  flex: 1;
+  background-color: var(--fg-surface);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--fg-text);
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.framebotInputRow button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+  color: #050a18;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .topRoutinesDeck,
+  .hevyWorkspaceGrid {
+    grid-template-columns: 1fr;
+  }
+  .hevySidebarColumn {
+    position: static;
+  }
+}
+/* =========================================================================
+   7. ANIMACIONES: VUELO DE EJERCICIOS, CRUD DE RUTINAS Y RESUMEN
+   ========================================================================= */
+@keyframes fgCardEnter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fgRowIn {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fgBump {
+  0% {
+    transform: scale(1);
+    color: var(--fg-text);
+  }
+  35% {
+    transform: scale(1.28);
+    color: var(--fg-gold-text);
+  }
+  100% {
+    transform: scale(1);
+    color: var(--fg-text);
+  }
+}
+
+@keyframes fgSavedGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7), var(--fg-card-shadow);
+    border-color: #fbbf24;
+  }
+  40% {
+    box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.18), 0 0 26px rgba(251, 191, 36, 0.35);
+    border-color: #fbbf24;
+  }
+  100% {
+    box-shadow: var(--fg-card-shadow);
+  }
+}
+
+@keyframes fgFloat {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -6px;
+    rotate: -8deg;
+  }
+}
+
+@keyframes fgModalIn {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+.builderCardEnter {
+  animation: fgCardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.builderCardRemoving {
+  pointer-events: none;
+}
+
+.hevySetInputRow {
+  animation: fgRowIn 0.24s ease-out both;
+}
+
+.metricBump {
+  display: inline-block;
+  animation: fgBump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.routineCardMotionWrap {
+  min-width: 0;
+}
+
+.routineCardJustSaved {
+  animation: fgSavedGlow 1.8s ease-out;
+}
+
+.emptyBuilderIconFloat {
+  display: inline-flex;
+  animation: fgFloat 2.6s ease-in-out infinite;
+}
+
+.customExModal {
+  animation: fgModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hevyLibPlusCircle {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.hevyLibraryItemRow:hover .hevyLibPlusCircle {
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18);
+}
+
+.hevyLibraryItemRow:active .hevyLibPlusCircle {
+  transform: rotate(90deg) scale(0.9);
+}
+
+.hevyPrimaryGoldBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.hevyPrimaryGoldBtn:disabled {
+  cursor: default;
+}
+
+.saveBtnLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hevySaveBtnSuccess {
+  background-color: #22c55e !important;
+  color: #04120a !important;
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35) !important;
+}
+
+.spinIcon {
+  animation: spin 0.8s linear infinite;
+}
+
+.editingModeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--fg-gold-text);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  animation: fgRowIn 0.3s ease-out both;
+}
+
+.circleActionBtn,
+.circleDeleteBtn {
+  transition: all 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.circleActionBtn:hover,
+.circleDeleteBtn:hover {
+  transform: scale(1.12);
+}
+
+.circleActionBtn:active,
+.circleDeleteBtn:active {
+  transform: scale(0.9);
+}
+
+/* ---------- Modal de confirmación de borrado ---------- */
+.deleteConfirmModal {
+  background: var(--fg-card-gradient);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 400px;
+  padding: 1.6rem 1.5rem 1.4rem;
+  text-align: center;
+  box-shadow: 0 24px 60px var(--fgt-shadow-0-0-0-07);
+}
+
+.deleteConfirmIcon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.9rem;
+  border-radius: 16px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: var(--fgt-text-f87171);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteConfirmModal h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.deleteConfirmModal p {
+  margin: 0 0 1.2rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--fg-text-muted);
+}
+
+.deleteConfirmModal p strong {
+  color: var(--fg-gold-text);
+}
+
+.deleteConfirmActions {
+  display: flex;
+  gap: 10px;
+}
+
+.deleteConfirmDangerBtn {
+  width: 100%;
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.deleteConfirmDangerBtn:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.deleteConfirmDangerBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.deleteConfirmDangerBtn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* ---------- Resumen de rutina (vista detalle) ---------- */
+.summaryHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.summaryHeaderRow h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fg-text);
+}
+
+.summaryHeaderRow > div > span {
+  font-size: 0.74rem;
+  color: var(--fg-text-muted);
+}
+
+.summaryHeaderBadge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--fg-badge-bg);
+  border: 1px solid var(--fg-badge-border);
+  color: var(--fg-gold-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summaryStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summaryStatTile {
+  background: var(--fg-card-gradient);
+  border: 1px solid var(--fg-card-border);
+  border-radius: 14px;
+  padding: 0.75rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  transition: border-color 0.2s ease;
+}
+
+.summaryStatTile:hover {
+  border-color: var(--fg-card-border-hover);
+}
+
+.summaryStatIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: var(--fg-gold-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summaryStatText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summaryStatText strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--fg-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.summaryStatText span {
+  font-size: 0.7rem;
+  color: var(--fg-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summaryMuscleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fgt-border-255-255-255-008);
+}
+
+.summarySectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--fg-text-2);
+}
+
+.summarySectionTitle svg {
+  color: var(--fg-gold-text);
+}
+
+.summaryMuscleLayout {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.summaryRingWrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+}
+
+.summaryRing {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.summaryRingCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.summaryRingCenter strong {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--fg-gold-text);
+  line-height: 1.1;
+}
+
+.summaryRingCenter span {
+  font-size: 0.62rem;
+  color: var(--fg-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.summaryMuscleList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.summaryMuscleRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summaryMuscleRowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.summaryMuscleName {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fg-text-2);
+  font-weight: 600;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summaryMuscleName i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.summaryMuscleSets {
+  color: var(--fg-gold-text);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.summaryMuscleSets small {
+  color: var(--fg-text-dim);
+  font-weight: 600;
+  font-size: 0.68rem;
+}
+
+.summaryMuscleFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.summaryChipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.summaryChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--fg-text-soft);
+  background: var(--fg-surface-2);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+}
+
+.summaryChip svg {
+  color: var(--fg-gold-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builderCardEnter,
+  .hevySetInputRow,
+  .metricBump,
+  .routineCardJustSaved,
+  .emptyBuilderIconFloat,
+  .customExModal,
+  .editingModeBadge {
+    animation: none !important;
+  }
+}
+
+/* Tema claro: tarjeta firma en azul fuerte con contenido estilo oscuro (ver theme.css) */
+.gradientRoutineCard {
+  composes: fg-blue-card from global;
+}
+
+.summaryStatTile {
+  composes: fg-blue-card from global;
+}
+
+/* =========================================================================
+   TEMA CLARO: más presencia del creador de rutinas (bloque de ejercicio)
+   ========================================================================= */
+:global(:root[data-theme='light']) .hevyExerciseBuilderCard {
+  background: linear-gradient(135deg, #c9d8fc 0%, #e6eeff 45%, #ffffff 100%);
+  border: 1px solid rgba(37, 83, 212, 0.3);
+  border-left: 4px solid #fbbf24;
+  box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14);
+}
+
+:global(:root[data-theme='light']) .hevyExHeaderLeft h3 {
+  color: #0b1a4a;
+  font-size: 1.12rem;
+}
+
+:global(:root[data-theme='light']) .hevyExSubTag {
+  color: #1e3a8a;
+}
+
+:global(:root[data-theme='light']) .hevyNoteBlock label,
+:global(:root[data-theme='light']) .hevyRestBlock label,
+:global(:root[data-theme='light']) .hevySetsHeaderRow {
+  color: #1e3a8a;
+}
+
+:global(:root[data-theme='light']) .hevyNoteTextarea,
+:global(:root[data-theme='light']) .hevyRestSelect,
+:global(:root[data-theme='light']) .hevySetTypeSelect,
+:global(:root[data-theme='light']) .hevyPillNumberInput,
+:global(:root[data-theme='light']) .hevyRoutineTitleInput {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(37, 83, 212, 0.25);
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(30, 64, 175, 0.06);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+:global(:root[data-theme='light']) .hevyNoteTextarea:focus,
+:global(:root[data-theme='light']) .hevyRestSelect:focus,
+:global(:root[data-theme='light']) .hevySetTypeSelect:focus,
+:global(:root[data-theme='light']) .hevyPillNumberInput:focus,
+:global(:root[data-theme='light']) .hevyRoutineTitleInput:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+:global(:root[data-theme='light']) .hevySetInputRow {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(37, 83, 212, 0.14);
+}
+
+:global(:root[data-theme='light']) .hevySetNumBadge {
+  background: linear-gradient(135deg, #1b3a94 0%, #132a6b 100%);
+  border-color: #132a6b;
+  color: #fbbf24;
+}
+
+:global(:root[data-theme='light']) .hevyRemoveSetCross {
+  color: #64748b;
+}
+
+:global(:root[data-theme='light']) .hevyAddSerieBarBtn {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1.5px dashed rgba(37, 83, 212, 0.45);
+  color: #1e3a8a;
+}
+
+:global(:root[data-theme='light']) .hevyAddSerieBarBtn:hover {
+  background-color: #fbbf24;
+  border: 1.5px solid #f59e0b;
+  color: #0b1530;
+}

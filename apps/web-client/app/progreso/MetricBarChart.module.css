@@ -1,0 +1,290 @@
+/* =========================================================================
+   MetricBarChart — barras doradas sobre degradado azul/negro
+   ========================================================================= */
+.chartRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.summaryMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summaryLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-gold-text);
+}
+
+.summaryValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--fg-text);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryValue small {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg-text-muted);
+  margin-left: 6px;
+}
+
+.summaryPills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.deltaPill,
+.avgPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  background: var(--fgt-bg-15-23-42-07);
+}
+
+.avgPill {
+  color: var(--fg-text-soft);
+}
+
+.deltaUp {
+  color: var(--fg-gold-text);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.deltaDown {
+  color: var(--fgt-text-60a5fa);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.deltaFlat {
+  color: var(--fg-text-muted);
+}
+
+/* ---------- Área de trazado ---------- */
+.plot {
+  position: relative;
+  height: 230px;
+  margin: 8px 0 28px 40px;
+}
+
+.gridLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed rgba(148, 163, 184, 0.12);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.tickLabel {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: -7px;
+  font-size: 0.68rem;
+  color: var(--fg-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.avgLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1.5px dashed rgba(96, 165, 250, 0.55);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.avgLine span {
+  position: absolute;
+  right: 0;
+  top: -16px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fgt-text-96-165-250-085);
+}
+
+.barsRow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: clamp(4px, 1.4%, 14px);
+  z-index: 2;
+}
+
+.barSlot {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 64px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  max-width: 44px;
+  border-radius: 8px 8px 3px 3px;
+  box-sizing: border-box;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1.5px solid rgba(250, 204, 21, 0.85);
+  border-bottom: none;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.3), inset 0 0 10px rgba(250, 204, 21, 0.12);
+  transform-origin: bottom center;
+  transition: box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+/* Barra activa: amarillo pleno con halo neón */
+.barActive {
+  background: #facc15;
+  border-color: #fde047;
+  box-shadow:
+    0 0 6px rgba(253, 224, 71, 0.9),
+    0 0 16px rgba(250, 204, 21, 0.65),
+    0 0 34px rgba(250, 204, 21, 0.35);
+  animation: neonFlicker 3.2s ease-in-out infinite;
+}
+
+@keyframes neonFlicker {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+
+.barSlot:focus-visible .bar {
+  outline: 2px solid #fde047;
+  outline-offset: 3px;
+}
+
+.barValue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--fgt-text-fde047);
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
+  pointer-events: none;
+}
+
+/* Última(s) barra(s) con muchas barras: la etiqueta se alinea a la derecha para no salirse */
+.barValueEnd {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.xLabel {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  color: var(--fg-text-dim);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.xLabelActive {
+  color: var(--fg-gold-text);
+  font-weight: 700;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  min-width: 168px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--fgt-bg-162447) 0%, var(--fgt-bg-0b1122) 60%, var(--fgt-bg-05070e) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  box-shadow: 0 16px 34px var(--fgt-shadow-0-0-0-065), 0 0 18px rgba(251, 191, 36, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 20;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.tooltipLeft {
+  left: 0;
+  translate: 0 0;
+}
+
+.tooltipRight {
+  left: auto;
+  right: 0;
+  translate: 0 0;
+}
+
+.ttDate {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-text-muted);
+}
+
+.ttValue {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.ttValue small {
+  font-size: 0.78rem;
+  color: var(--fg-gold-text);
+  font-weight: 700;
+}
+
+.ttDelta {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ttIndex {
+  font-size: 0.64rem;
+  color: var(--fg-text-faint);
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barActive {
+    animation: none;
+  }
+}

@@ -1,0 +1,480 @@
+/* apps/web-client/app/admin/verificacion/verificacion.module.css */
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--fgt-bg-070a14);
+  background-image: radial-gradient(
+    circle at 70% 50%,
+    var(--fgt-bg-245-197-24-004) 0%,
+    transparent 55%
+  );
+  color: var(--fg-text-3);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 2.5rem 2rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 5rem;
+  max-width: 1120px;
+  width: 100%;
+}
+
+/* =========================================================================
+   COLUMNA IZQUIERDA (INFORMACIÓN Y PASOS DE SEGURIDAD)
+   ========================================================================= */
+.infoPanel {
+  display: flex;
+  flex-direction: column;
+  max-width: 440px;
+}
+
+.kickerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.kickerLine {
+  width: 24px;
+  height: 2px;
+  background-color: var(--fgt-bg-f5c518);
+}
+
+.kickerText {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: var(--fgt-text-f5c518);
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: 3.35rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: var(--fg-text);
+  margin: 0 0 1.4rem 0;
+}
+
+.description {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--fg-text-muted);
+  margin: 0 0 2.6rem 0;
+}
+
+/* Stepper Vertical */
+.stepsContainer {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2.4rem;
+}
+
+.stepItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.stepIndicatorCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepCircleDone {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--fgt-bg-0e152a);
+  border: 1px solid var(--fgt-border-255-255-255-012);
+  color: var(--fg-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepConnectorLine {
+  width: 1px;
+  height: 30px;
+  background-color: var(--fgt-bg-255-255-255-01);
+  margin: 4px 0;
+}
+
+.stepCircleActive {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--fgt-bg-245-197-24-014);
+  border: 1.5px solid var(--fgt-border-f5c518);
+  color: var(--fgt-text-f5c518);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px var(--fgt-shadow-245-197-24-018);
+}
+
+.stepTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 2px;
+}
+
+.stepTextCol strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--fg-text-3);
+}
+
+.stepTextCol span {
+  font-size: 0.8rem;
+  color: var(--fg-text-dim);
+}
+
+.leftDivider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--fgt-bg-255-255-255-007);
+  margin-bottom: 1.4rem;
+}
+
+.leftSecurityNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--fg-text-dim);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.shieldNoteIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--fg-text-dim);
+}
+
+.leftSecurityNote p {
+  margin: 0;
+}
+
+/* =========================================================================
+   COLUMNA DERECHA (TARJETA DE VERIFICACIÓN DE ADMINISTRADOR)
+   ========================================================================= */
+.cardPanel {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.verificationCard {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--fgt-bg-0c1324);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  border-radius: 24px;
+  padding: 2.8rem 2.6rem;
+  box-shadow: 0 28px 65px var(--fgt-shadow-0-0-0-065);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.cardTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+
+.shieldBadgeBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--fgt-bg-245-197-24-012);
+  border: 1px solid var(--fgt-border-245-197-24-028);
+  color: var(--fgt-text-f5c518);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepPill {
+  background-color: var(--fgt-bg-255-255-255-004);
+  border: 1px solid var(--fgt-border-255-255-255-008);
+  color: var(--fg-text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.cardTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--fg-text);
+  margin: 0 0 0.75rem 0;
+}
+
+.cardSubtitle {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--fg-text-muted);
+  margin: 0 0 2rem 0;
+}
+
+/* =========================================================================
+   SECCIÓN DE LAS 6 CASILLAS CON FORMATO CONTRASEÑA Y BOTÓN DE OJO
+   ========================================================================= */
+.codeSection {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.8rem;
+}
+
+.codeLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.codeLabelRow label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--fg-text-2);
+}
+
+.codeMetaRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.codeMetaRight span {
+  font-size: 0.75rem;
+  color: var(--fg-text-dim);
+  font-weight: 600;
+}
+
+.eyeToggleBtn {
+  background-color: var(--fgt-bg-090d1a);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  color: var(--fg-text-muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.eyeToggleBtn:hover {
+  color: var(--fgt-text-f5c518);
+  border-color: var(--fgt-border-245-197-24-045);
+}
+
+.codeInputContainer {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 0.75rem;
+}
+
+.codeInput {
+  width: 100%;
+  height: 62px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--fg-text);
+  background-color: var(--fgt-bg-080c18);
+  border: 1.5px solid var(--fgt-border-255-255-255-008);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  caret-color: var(--fgt-text-f5c518);
+}
+
+.codeInput::placeholder {
+  color: var(--fg-text-faint);
+  font-weight: 500;
+}
+
+.codeInput:focus {
+  outline: none;
+  border-color: var(--fgt-border-f5c518);
+  box-shadow: 0 0 0 3px var(--fgt-shadow-245-197-24-014);
+}
+
+.codeInputFilled {
+  border-color: var(--fgt-border-245-197-24-045);
+}
+
+.codeHint {
+  font-size: 0.76rem;
+  color: var(--fg-text-dim);
+}
+
+/* =========================================================================
+   BOTÓN PRINCIPAL Y NAVEGACIÓN INFERIOR
+   ========================================================================= */
+.submitButton {
+  width: 100%;
+  padding: 0.98rem 1.5rem;
+  background-color: var(--fgt-bg-f5c518);
+  color: #07090c;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 24px var(--fgt-shadow-245-197-24-02);
+  margin-bottom: 1.25rem;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--fgt-bg-eab308);
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  background-color: var(--fgt-bg-172446);
+  color: var(--fg-text-dim);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.backToLoginBtn {
+  align-self: center;
+  background: none;
+  border: none;
+  color: var(--fg-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+  margin-bottom: 1.6rem;
+}
+
+.backToLoginBtn:hover {
+  color: var(--fg-text);
+}
+
+.cardBottomDivider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--fgt-bg-255-255-255-006);
+  margin-bottom: 1.2rem;
+}
+
+.cardFooterNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  color: var(--fg-text-dim);
+}
+
+/* =========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================= */
+@media (max-width: 920px) {
+  .contentWrapper {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 480px;
+  }
+
+  .infoPanel {
+    max-width: 100%;
+  }
+
+  .headline {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .verificationCard {
+    padding: 2rem 1.4rem;
+  }
+
+  .codeInputContainer {
+    gap: 7px;
+  }
+
+  .codeInput {
+    height: 52px;
+    font-size: 1.15rem;
+  }
+}
+/* =========================================================================
+   LÍNEA ESTÉTICA ADMIN (tema oscuro / claro) — ver app/admin/admin-ui.css
+   ========================================================================= */
+.container {
+  background: var(--adm-page-bg);
+}
+
+.verificationCard {
+  background: var(--adm-modal-bg);
+  border-color: var(--adm-card-border);
+  box-shadow: var(--adm-card-shadow-hover);
+  animation: verifyCardIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s backwards;
+}
+
+@keyframes verifyCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.shieldBadgeBox {
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 55%, #f59e0b 100%);
+  color: #080a0e;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verificationCard {
+    animation: none;
+  }
+}

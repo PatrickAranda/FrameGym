@@ -1,0 +1,210 @@
+/* =========================================
+   1. ESTILOS GENERALES
+   ========================================= */
+.pageContainer {
+  min-height: 100vh;
+  background-color: var(--fg-bg);
+  color: var(--fg-text);
+  font-family: 'Montserrat', 'Arial', sans-serif;
+  padding-bottom: 4rem;
+}
+
+.mainContent {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* =========================================
+   2. TÍTULOS (Alineados a la Izquierda)
+   ========================================= */
+.textWrapper {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
+.pageTitle {
+  font-size: 4.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  color: var(--fg-text);
+  line-height: 1.1;
+}
+
+.pageTitle::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 8px;
+  background-color: #fbbf24;
+  margin-top: 15px;
+  border-radius: 4px;
+}
+
+.subtitle {
+  color: var(--fgt-text-a0aec0);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-top: 0.5rem;
+}
+
+/* =========================================
+   3. BANNER DE EVENTO TEMPORAL ACTIVO (CON ICONO DE FLECHA MEJORADO)
+   ========================================= */
+.eventAnnouncementBanner {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--fgt-bg-271705) 0%, var(--fgt-bg-0f172a) 55%, var(--fgt-bg-3b1118) 100%);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 16px 40px rgba(251, 191, 36, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.eventLiveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fbbf24;
+  color: #050a18;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 5px 13px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.eventBannerLeft h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--fg-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.eventBannerLeft p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--fg-text-soft);
+}
+
+.eventFilterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fg-card-gradient);
+  color: var(--fg-text);
+  border: 1px solid var(--fg-badge-border);
+  padding: 10px 12px 10px 22px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: var(--fg-card-shadow);
+}
+
+.eventFilterBtn:hover {
+  border-color: var(--fg-gold-line);
+  transform: translateY(-2px);
+  box-shadow: var(--fg-card-shadow-hover);
+}
+
+.eventArrowCircle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--fg-gold);
+  color: var(--fg-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease;
+}
+
+.eventFilterBtn:hover .eventArrowCircle {
+  transform: translateX(3px);
+}
+
+/* =========================================
+   4. BANNER PUBLICITARIO DE TIENDA
+   ========================================= */
+.bannerWrapper {
+  width: 100%;
+  max-width: 1600px;
+  background-color: var(--fgt-bg-1a2035);
+  padding: 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px var(--fgt-shadow-0-0-0-06);
+  border: 1px solid var(--fgt-border-255-255-255-01);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.bannerContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1896 / 550;
+}
+
+/* =========================================
+   5. PANTALLA DE CARGA (LOADING)
+   ========================================= */
+.loadingScreen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fg-bg);
+  color: var(--fg-gold-text);
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  gap: 1.5rem;
+}
+
+.loadingIcon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tema claro: tarjeta firma en azul fuerte con contenido estilo oscuro (ver theme.css) */
+.eventAnnouncementBanner {
+  composes: fg-blue-card from global;
+}

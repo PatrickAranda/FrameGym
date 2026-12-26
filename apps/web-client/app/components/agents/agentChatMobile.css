@@ -1,0 +1,189 @@
+/* =========================================================================
+   CHAT DE ATLAS Y ATENEA EN CELULARES
+   Membresía, Tienda y Rutinas comparten este ajuste. En pantallas chicas la
+   ventana pasa a ocupar toda la pantalla (como una hoja), la cabecera se
+   compacta y los botones flotantes se achican para no pisarse con el carrito.
+   Se antepone .fg-agent-chat para ganarle al <style> propio de cada chat, y
+   se usa !important solo donde el componente fija estilos en línea.
+   ========================================================================= */
+
+@media (max-width: 640px) {
+  /* ---------- Botón flotante del agente ---------- */
+  .fg-agent-chat .atlas-membresia-trigger,
+  .fg-agent-chat .atlas-store-trigger,
+  .fg-agent-chat .atlas-rutinas-trigger {
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    scale: 0.82;
+    transform-origin: bottom right;
+  }
+
+  /* En Tienda el carrito queda en la esquina y el agente a su izquierda */
+  .fg-agent-chat .atlas-store-trigger {
+    right: 88px;
+  }
+
+  /* ---------- Ventana a pantalla completa ---------- */
+  .fg-agent-chat .atlas-membresia-window,
+  .fg-agent-chat .atlas-store-window,
+  .fg-agent-chat .atlas-rutinas-window,
+  .fg-agent-chat .atlas-membresia-window.expanded,
+  .fg-agent-chat .atlas-store-window.expanded,
+  .fg-agent-chat .atlas-rutinas-window.expanded {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    left: 8px;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    border-radius: 20px;
+  }
+
+  /* ---------- Cabecera compacta ---------- */
+  .fg-agent-chat .ac-head {
+    padding: 10px 12px !important;
+    gap: 8px;
+  }
+
+  .fg-agent-chat .ac-head-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px !important;
+  }
+
+  .fg-agent-chat .ac-head-robot {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .fg-agent-chat .ac-head-robot > * {
+    transform: scale(0.77);
+  }
+
+  .fg-agent-chat .ac-head-titles {
+    min-width: 0;
+  }
+
+  .fg-agent-chat .ac-head-titles h3 {
+    font-size: 0.98rem !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap;
+  }
+
+  .fg-agent-chat .ac-head-status {
+    display: flex !important;
+    max-width: 100%;
+    font-size: 0.7rem !important;
+    white-space: nowrap;
+  }
+
+  .fg-agent-chat .ac-head-status > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .fg-agent-chat .ac-head-status > svg {
+    flex: 0 0 auto;
+  }
+
+  .fg-agent-chat .ac-head-actions {
+    flex: 0 0 auto;
+    gap: 4px !important;
+  }
+
+  .fg-agent-chat .ac-head-actions .atlas-header-icon-btn,
+  .fg-agent-chat .ac-head-actions .atlas-header-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  /* Ampliar no sirve si la ventana ya ocupa toda la pantalla */
+  .fg-agent-chat .ac-expand-btn {
+    display: none !important;
+  }
+
+  .fg-agent-chat .atlas-agent-dropdown {
+    width: min(236px, calc(100vw - 40px));
+  }
+
+  /* ---------- Barra de Mis Tickets (Membresía) ---------- */
+  .fg-agent-chat .atlas-top-single-bar {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .fg-agent-chat .atlas-top-single-bar > span {
+    min-width: 0;
+    font-size: 0.7rem !important;
+  }
+
+  .fg-agent-chat .atlas-single-tickets-btn {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    font-size: 0.74rem;
+  }
+
+  /* ---------- Atajos: todos a la vista en 2 columnas ---------- */
+  .fg-agent-chat .ac-chips {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px !important;
+    padding: 9px 12px !important;
+  }
+
+  .fg-agent-chat .ac-chips > button {
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 7px 10px;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .fg-agent-chat .ac-chips > button > svg {
+    flex: 0 0 auto;
+  }
+
+  /* Si quedan en número impar, el último ocupa todo el ancho */
+  .fg-agent-chat .ac-chips > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* ---------- Caja de texto ---------- */
+  .fg-agent-chat .ac-composer {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+
+  .fg-agent-chat .ac-composer .fg-chat-input {
+    min-width: 0;
+    padding: 10px 14px !important;
+    /* 16px evita que el navegador haga zoom al escribir */
+    font-size: 16px !important;
+  }
+
+  .fg-agent-chat .ac-composer .atlas-mic-btn,
+  .fg-agent-chat .ac-composer .atlas-send-btn {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+  }
+
+  /* ---------- Mensajes ---------- */
+  .fg-agent-chat .atlas-messages-scroll,
+  .fg-agent-chat .atlas-membresia-scroll {
+    padding: 14px 12px;
+  }
+
+  .fg-agent-chat .ac-msg-row > .ac-bubble {
+    max-width: 88%;
+  }
+}

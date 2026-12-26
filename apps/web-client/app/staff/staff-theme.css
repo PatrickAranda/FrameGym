@@ -1,0 +1,30 @@
+/* =========================================================================
+   TOKENS DEL ESPACIO DEL COACH (staff) — tema oscuro / claro
+   Las superficies siguen la línea del panel admin (azul marino en oscuro,
+   hielo/blanco en claro). Los canales --stf-ink / --stf-silver / --stf-shade
+   se usan como rgb(var(--stf-ink) / 0.06) para conservar las opacidades
+   originales y que funcionen sobre fondo claro y oscuro.
+   ========================================================================= */
+:root {
+  --stf-surface-deep: #050a18;
+  --stf-surface: #0b1122;
+  --stf-surface-2: #111a33;
+  --stf-ink: 255 255 255;
+  --stf-silver: 226 232 240;
+  --stf-silver-edge: #ffffff;
+  --stf-silver-edge-2: #cbd5e1;
+  --stf-shade: 5 10 24;
+  --stf-shadow: 0 0 0;
+}
+
+:root[data-theme='light'] {
+  --stf-surface-deep: #eef2fa;
+  --stf-surface: #ffffff;
+  --stf-surface-2: #f3f6fd;
+  --stf-ink: 15 23 42;
+  --stf-silver: 71 85 105;
+  --stf-silver-edge: #64748b;
+  --stf-silver-edge-2: #94a3b8;
+  --stf-shade: 238 242 250;
+  --stf-shadow: 30 41 82;
+}

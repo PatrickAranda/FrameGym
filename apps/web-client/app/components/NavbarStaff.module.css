@@ -1,0 +1,430 @@
+/* =========================================================================
+   SIDEBAR STAFF (misma línea que la sidebar admin) — azul marino FrameGym con acentos dorados.
+   Se mantiene oscura también en tema claro (igual que el navbar de socio):
+   es el ancla de identidad del panel. Lleva la clase global .fg-dark-scope.
+   ========================================================================= */
+.sidebar {
+  width: 260px;
+  background:
+    radial-gradient(120% 40% at 0% 0%, rgba(139, 149, 166, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #10131d 0%, #0b0c13 45%, #080a0e 100%);
+  border-right: 1px solid rgba(139, 149, 166, 0.16);
+  box-shadow: 6px 0 24px rgba(7, 8, 12, 0.18);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  font-family: 'Inter', sans-serif;
+  animation: sidebarIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes sidebarIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.brandContainer {
+  padding: 20px 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(139, 149, 166, 0.12);
+}
+
+.logoWrapper {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brandContainer:hover .logoWrapper {
+  transform: rotate(-8deg) scale(1.05);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+}
+
+.logoImg {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandTitle {
+  color: #ffffff;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+}
+
+.brandSub {
+  color: #fbbf24;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+
+.navMenu {
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.45) transparent;
+}
+
+.navMenu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.navMenu::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.45);
+  border-radius: 4px;
+}
+
+.navSectionLabel {
+  font-size: 0.64rem;
+  color: #687587;
+  padding: 0 12px 6px;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+}
+
+.storeGroupBox {
+  background: rgba(139, 149, 166, 0.05);
+  border: 1px solid rgba(139, 149, 166, 0.14);
+  border-radius: 12px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: #9aa4b2;
+  font-size: 0.87rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  text-align: left;
+}
+
+.navItem:hover {
+  background-color: rgba(139, 149, 166, 0.1);
+  color: #fafafa;
+  transform: translateX(3px);
+}
+
+.navItem:hover .navIcon {
+  color: #fbbf24;
+}
+
+.navItem:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.activeNavItem {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.2) 0%, rgba(251, 191, 36, 0.05) 100%);
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.activeNavItem::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: #fbbf24;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+}
+
+.storeGroupBox .activeNavItem::before {
+  left: -17px;
+}
+
+.activeNavItem:hover {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.26) 0%, rgba(251, 191, 36, 0.08) 100%);
+  color: #fbbf24;
+}
+
+.navIcon {
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.navLabelText {
+  flex: 1;
+}
+
+.navBadgeCount {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #f87171;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: badgePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+  50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}
+
+.activeNavItem .navBadgeCount {
+  background-color: #fbbf24;
+  border-color: #fbbf24;
+  color: #080a0e;
+}
+
+.sidebarFooter {
+  padding: 14px 14px 16px;
+  border-top: 1px solid rgba(139, 149, 166, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(8, 10, 14, 0.6);
+}
+
+.profileRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.staffProfileCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(139, 149, 166, 0.07);
+  border: 1px solid rgba(139, 149, 166, 0.12);
+}
+
+.staffAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 55%, #f59e0b 100%);
+  color: #080a0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+}
+
+.staffInfo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.staffInfo strong {
+  color: #f4f5f6;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staffInfo span {
+  color: #687587;
+  font-size: 0.68rem;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  border-radius: 10px;
+  color: #f87171;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.45);
+  transform: translateY(-1px);
+}
+
+
+/* ---- Badge de contadores (solicitudes / clases en vivo) ---- */
+.chatBadge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: chatBadgePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes chatBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35); }
+  50% { box-shadow: 0 0 0 5px rgba(251, 191, 36, 0); }
+}
+
+.activeNavItem .chatBadge {
+  background-color: #fbbf24;
+  border-color: #fbbf24;
+  color: #080a0e;
+}
+
+/* ---- Tarjeta de sede asignada ---- */
+.branchCard {
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: linear-gradient(135deg, rgba(139, 149, 166, 0.14) 0%, rgba(8, 10, 14, 0.4) 100%);
+  border: 1px solid rgba(139, 149, 166, 0.2);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.branchCard::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.branchCard:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  transform: translateY(-1px);
+}
+
+.branchHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.branchPinIcon {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.branchLabelTag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #fbbf24;
+  letter-spacing: 1.2px;
+}
+
+.branchTitleText {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.branchAddressText {
+  font-size: 0.74rem;
+  color: #9aa4b2;
+  line-height: 1.3;
+}
+
+.shiftActiveRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #d3d6d9;
+  margin-top: 4px;
+}
+
+.shiftGreenDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: shiftDot 1.8s ease-in-out infinite;
+}
+
+@keyframes shiftDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .chatBadge,
+  .shiftGreenDot {
+    animation: none;
+  }
+}

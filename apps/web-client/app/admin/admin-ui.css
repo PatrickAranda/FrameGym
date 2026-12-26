@@ -1,0 +1,345 @@
+/* =========================================================================
+   LÍNEA ESTÉTICA DEL PANEL ADMIN (oscuro / claro)
+   - Oscuro: azul marino FrameGym (#050a18) con tarjetas firma azul -> negro.
+   - Claro: fondo hielo, tarjetas firma azul -> blanco, sidebar azul marino.
+   - Amarillo FrameGym para acentos, estados activos y scrollbars.
+   Los CSS Modules del admin usan estos tokens (--adm-*) en su bloque final
+   "LÍNEA ESTÉTICA ADMIN"; los colores sueltos ya están tokenizados (--fgt-*).
+   ========================================================================= */
+:root {
+  --adm-page-bg:
+    radial-gradient(900px 420px at 100% -10%, rgba(59, 130, 246, 0.12) 0%, transparent 60%),
+    radial-gradient(700px 380px at 0% 110%, rgba(251, 191, 36, 0.05) 0%, transparent 60%),
+    #050a18;
+  --adm-header-bg: rgba(5, 10, 24, 0.78);
+  --adm-header-border: rgba(59, 130, 246, 0.14);
+
+  /* Tarjeta firma: azul -> negro */
+  --adm-card-bg: linear-gradient(135deg, #162447 0%, #0b1122 55%, #05070e 100%);
+  --adm-card-border: rgba(59, 130, 246, 0.2);
+  --adm-card-border-hover: rgba(251, 191, 36, 0.6);
+  --adm-card-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  --adm-card-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(251, 191, 36, 0.12);
+
+  /* KPI: un punto más intenso para que destaquen */
+  --adm-kpi-bg: linear-gradient(140deg, #1b2f66 0%, #0e1838 45%, #060a16 100%);
+  --adm-kpi-border: rgba(96, 165, 250, 0.28);
+
+  /* Paneles internos (tablas, listas) */
+  --adm-inset-bg: rgba(5, 10, 24, 0.45);
+  --adm-inset-border: rgba(59, 130, 246, 0.12);
+
+  /* Modales */
+  --adm-modal-bg: linear-gradient(160deg, #13224a 0%, #0b1226 50%, #070b17 100%);
+  --adm-backdrop: rgba(2, 6, 18, 0.78);
+
+  --adm-gold: #fbbf24;
+  --adm-gold-soft: rgba(251, 191, 36, 0.14);
+  --adm-gold-border: rgba(251, 191, 36, 0.4);
+  --adm-scroll-thumb: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  --adm-scroll-track: rgba(59, 130, 246, 0.08);
+}
+
+:root[data-theme='light'] {
+  --adm-page-bg:
+    radial-gradient(900px 420px at 100% -10%, rgba(59, 130, 246, 0.1) 0%, transparent 60%),
+    radial-gradient(700px 380px at 0% 110%, rgba(251, 191, 36, 0.08) 0%, transparent 60%),
+    #eef2fa;
+  --adm-header-bg: rgba(238, 242, 250, 0.82);
+  --adm-header-border: rgba(37, 99, 235, 0.14);
+
+  /* Tarjeta firma: azul -> blanco */
+  --adm-card-bg: linear-gradient(135deg, #d4e0fc 0%, #e9effd 50%, #ffffff 100%);
+  --adm-card-border: rgba(37, 83, 212, 0.2);
+  --adm-card-border-hover: rgba(217, 160, 6, 0.75);
+  --adm-card-shadow: 0 8px 20px rgba(30, 64, 175, 0.08);
+  --adm-card-shadow-hover: 0 14px 28px rgba(30, 64, 175, 0.15), 0 0 0 1px rgba(217, 160, 6, 0.18);
+
+  --adm-kpi-bg: linear-gradient(140deg, #a9c2fa 0%, #d6e2fd 48%, #ffffff 100%);
+  --adm-kpi-border: rgba(37, 83, 212, 0.3);
+
+  --adm-inset-bg: rgba(255, 255, 255, 0.7);
+  --adm-inset-border: rgba(37, 83, 212, 0.14);
+
+  --adm-modal-bg: linear-gradient(160deg, #dfe8fd 0%, #f3f6fe 45%, #ffffff 100%);
+  --adm-backdrop: rgba(15, 23, 42, 0.42);
+
+  --adm-gold: #b07d02;
+  --adm-gold-soft: rgba(251, 191, 36, 0.2);
+  --adm-gold-border: rgba(202, 138, 4, 0.45);
+  --adm-scroll-thumb: linear-gradient(180deg, #fbbf24 0%, #d99706 100%);
+  --adm-scroll-track: rgba(37, 83, 212, 0.08);
+}
+
+/* ---- Scrollbar amarilla (usar .adm-scroll en cualquier lista con scroll) ---- */
+.adm-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #fbbf24 var(--adm-scroll-track);
+}
+
+.adm-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.adm-scroll::-webkit-scrollbar-track {
+  background: var(--adm-scroll-track);
+  border-radius: 999px;
+}
+
+.adm-scroll::-webkit-scrollbar-thumb {
+  background: var(--adm-scroll-thumb);
+  border-radius: 999px;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.45);
+}
+
+.adm-scroll::-webkit-scrollbar-thumb:hover {
+  background: #fbbf24;
+}
+
+/* ---- Badge de icono para los títulos de sección ---- */
+.adm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.adm-title-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #050a18;
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  animation: adm-icon-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes adm-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Cascada para grillas de tarjetas (además de .fg-page-enter) ---- */
+.adm-stagger > * {
+  animation: fg-enter-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.adm-stagger > :nth-child(1) { animation-delay: 60ms; }
+.adm-stagger > :nth-child(2) { animation-delay: 120ms; }
+.adm-stagger > :nth-child(3) { animation-delay: 180ms; }
+.adm-stagger > :nth-child(4) { animation-delay: 240ms; }
+.adm-stagger > :nth-child(5) { animation-delay: 300ms; }
+.adm-stagger > :nth-child(6) { animation-delay: 360ms; }
+.adm-stagger > :nth-child(n + 7) { animation-delay: 420ms; }
+
+/* ---- Modales del admin: aparición suave ---- */
+@keyframes adm-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes adm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Interruptor de tema flotante (verificador) ---- */
+.adm-theme-corner {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-stagger > *,
+  .adm-title-icon {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   SKELETONS DEL PANEL ADMIN (AdminSkeleton / SkeletonRows / SkeletonCards)
+   Usan .fg-skeleton (globals.css), que ya cambia con el tema.
+   ========================================================================= */
+.adm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.adm-skel-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--adm-page-bg);
+  background-attachment: fixed;
+  color: var(--fg-text);
+}
+
+.adm-skel-viewport {
+  flex: 1;
+  margin-left: 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-skel-header {
+  height: 80px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--adm-header-bg);
+  border-bottom: 1px solid var(--adm-header-border);
+}
+
+.adm-skel-heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-skel-heading span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adm-gold);
+}
+
+.adm-skel-heading h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--fg-text);
+}
+
+.adm-skel-content {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1440px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.adm-skel-kpis {
+  display: grid;
+  gap: 18px;
+}
+
+.adm-skel-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--adm-card-bg);
+  border: 1px solid var(--adm-card-border);
+  box-shadow: var(--adm-card-shadow);
+}
+
+.adm-skel-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--adm-kpi-bg);
+  border-color: var(--adm-kpi-border);
+}
+
+.adm-skel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.adm-skel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-skel-tr {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--adm-inset-border);
+}
+
+.adm-skel-tr:last-child {
+  border-bottom: none;
+}
+
+.adm-skel-tr > :last-child {
+  margin-left: auto;
+}
+
+.adm-skel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.adm-skel-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 22px;
+}
+
+.adm-skel-ticket {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--adm-inset-bg);
+  border: 1px solid var(--adm-inset-border);
+}
+
+/* =========================================================================
+   SCROLLBARS AMARILLAS EN TODO EL PANEL ADMIN (verticales y horizontales)
+   Se activan en cualquier vista que tenga la sidebar del admin.
+   ========================================================================= */
+body:has(.adm-sidebar) *,
+body:has(.adm-sidebar) {
+  scrollbar-width: thin;
+  scrollbar-color: #fbbf24 var(--adm-scroll-track);
+}
+
+body:has(.adm-sidebar) ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+body:has(.adm-sidebar) ::-webkit-scrollbar-track {
+  background: var(--adm-scroll-track);
+  border-radius: 999px;
+}
+
+body:has(.adm-sidebar) ::-webkit-scrollbar-thumb {
+  background: var(--adm-scroll-thumb);
+  border-radius: 999px;
+}
+
+body:has(.adm-sidebar) ::-webkit-scrollbar-corner {
+  background: transparent;
+}
